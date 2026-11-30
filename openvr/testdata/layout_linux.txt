@@ -1,0 +1,461 @@
+S HmdMatrix34_t 48
+F HmdMatrix34_t m 0
+S HmdMatrix33_t 36
+F HmdMatrix33_t m 0
+S HmdMatrix44_t 64
+F HmdMatrix44_t m 0
+S HmdVector3_t 12
+F HmdVector3_t v 0
+S HmdVector4_t 16
+F HmdVector4_t v 0
+S HmdVector3d_t 24
+F HmdVector3d_t v 0
+S HmdVector2_t 8
+F HmdVector2_t v 0
+S HmdQuaternion_t 32
+F HmdQuaternion_t w 0
+F HmdQuaternion_t x 8
+F HmdQuaternion_t y 16
+F HmdQuaternion_t z 24
+S HmdQuaternionf_t 16
+F HmdQuaternionf_t w 0
+F HmdQuaternionf_t x 4
+F HmdQuaternionf_t y 8
+F HmdQuaternionf_t z 12
+S HmdColor_t 16
+F HmdColor_t r 0
+F HmdColor_t g 4
+F HmdColor_t b 8
+F HmdColor_t a 12
+S HmdQuad_t 48
+F HmdQuad_t vCorners 0
+S HmdRect2_t 16
+F HmdRect2_t vTopLeft 0
+F HmdRect2_t vBottomRight 8
+S VRBoneTransform_t 32
+F VRBoneTransform_t position 0
+F VRBoneTransform_t orientation 16
+S VREyeTrackingData_t 28
+F VREyeTrackingData_t bActive 0
+F VREyeTrackingData_t bValid 1
+F VREyeTrackingData_t bTracked 2
+F VREyeTrackingData_t vGazeOrigin 4
+F VREyeTrackingData_t vGazeTarget 16
+S DistortionCoordinates_t 24
+F DistortionCoordinates_t rfRed 0
+F DistortionCoordinates_t rfGreen 8
+F DistortionCoordinates_t rfBlue 16
+S Texture_t 16
+F Texture_t handle 0
+F Texture_t eType 8
+F Texture_t eColorSpace 12
+S VRTextureBounds_t 16
+F VRTextureBounds_t uMin 0
+F VRTextureBounds_t vMin 4
+F VRTextureBounds_t uMax 8
+F VRTextureBounds_t vMax 12
+S VRTextureWithPose_t 64
+F VRTextureWithPose_t handle 0
+F VRTextureWithPose_t eType 8
+F VRTextureWithPose_t eColorSpace 12
+F VRTextureWithPose_t mDeviceToAbsoluteTracking 16
+S VRTextureDepthInfo_t 80
+F VRTextureDepthInfo_t handle 0
+F VRTextureDepthInfo_t mProjection 8
+F VRTextureDepthInfo_t vRange 72
+S VRTextureWithDepth_t 96
+F VRTextureWithDepth_t handle 0
+F VRTextureWithDepth_t eType 8
+F VRTextureWithDepth_t eColorSpace 12
+F VRTextureWithDepth_t depth 16
+S VRTextureWithPoseAndDepth_t 144
+F VRTextureWithPoseAndDepth_t handle 0
+F VRTextureWithPoseAndDepth_t eType 8
+F VRTextureWithPoseAndDepth_t eColorSpace 12
+F VRTextureWithPoseAndDepth_t mDeviceToAbsoluteTracking 16
+F VRTextureWithPoseAndDepth_t depth 64
+S VRTextureMotionInfo_t 72
+F VRTextureMotionInfo_t handle 0
+F VRTextureMotionInfo_t mDeltaPose 8
+S VRTextureWithMotion_t 216
+F VRTextureWithMotion_t handle 0
+F VRTextureWithMotion_t eType 8
+F VRTextureWithMotion_t eColorSpace 12
+F VRTextureWithMotion_t mDeviceToAbsoluteTracking 16
+F VRTextureWithMotion_t depth 64
+F VRTextureWithMotion_t motion 144
+S DmabufPlane_t 12
+F DmabufPlane_t unOffset 0
+F DmabufPlane_t unStride 4
+F DmabufPlane_t nFd 8
+S DmabufAttributes_t 104
+F DmabufAttributes_t pNext 0
+F DmabufAttributes_t unWidth 8
+F DmabufAttributes_t unHeight 12
+F DmabufAttributes_t unDepth 16
+F DmabufAttributes_t unMipLevels 20
+F DmabufAttributes_t unArrayLayers 24
+F DmabufAttributes_t unSampleCount 28
+F DmabufAttributes_t unFormat 32
+F DmabufAttributes_t ulModifier 40
+F DmabufAttributes_t unPlaneCount 48
+F DmabufAttributes_t plane 52
+S TrackedDevicePose_t 80
+F TrackedDevicePose_t mDeviceToAbsoluteTracking 0
+F TrackedDevicePose_t vVelocity 48
+F TrackedDevicePose_t vAngularVelocity 60
+F TrackedDevicePose_t eTrackingResult 72
+F TrackedDevicePose_t bPoseIsValid 76
+F TrackedDevicePose_t bDeviceIsConnected 77
+S VRVulkanTextureData_t 64
+F VRVulkanTextureData_t m_nImage 0
+F VRVulkanTextureData_t m_pDevice 8
+F VRVulkanTextureData_t m_pPhysicalDevice 16
+F VRVulkanTextureData_t m_pInstance 24
+F VRVulkanTextureData_t m_pQueue 32
+F VRVulkanTextureData_t m_nQueueFamilyIndex 40
+F VRVulkanTextureData_t m_nWidth 44
+F VRVulkanTextureData_t m_nHeight 48
+F VRVulkanTextureData_t m_nFormat 52
+F VRVulkanTextureData_t m_nSampleCount 56
+S VRVulkanTextureArrayData_t 72
+F VRVulkanTextureArrayData_t m_nImage 0
+F VRVulkanTextureArrayData_t m_pDevice 8
+F VRVulkanTextureArrayData_t m_pPhysicalDevice 16
+F VRVulkanTextureArrayData_t m_pInstance 24
+F VRVulkanTextureArrayData_t m_pQueue 32
+F VRVulkanTextureArrayData_t m_nQueueFamilyIndex 40
+F VRVulkanTextureArrayData_t m_nWidth 44
+F VRVulkanTextureArrayData_t m_nHeight 48
+F VRVulkanTextureArrayData_t m_nFormat 52
+F VRVulkanTextureArrayData_t m_nSampleCount 56
+F VRVulkanTextureArrayData_t m_unArrayIndex 64
+F VRVulkanTextureArrayData_t m_unArraySize 68
+S D3D12TextureData_t 24
+F D3D12TextureData_t m_pResource 0
+F D3D12TextureData_t m_pCommandQueue 8
+F D3D12TextureData_t m_nNodeMask 16
+S VREvent_Controller_t 4
+F VREvent_Controller_t button 0
+S VREvent_Mouse_t 16
+F VREvent_Mouse_t x 0
+F VREvent_Mouse_t y 4
+F VREvent_Mouse_t button 8
+F VREvent_Mouse_t cursorIndex 12
+S VREvent_Scroll_t 20
+F VREvent_Scroll_t xdelta 0
+F VREvent_Scroll_t ydelta 4
+F VREvent_Scroll_t unused 8
+F VREvent_Scroll_t viewportscale 12
+F VREvent_Scroll_t cursorIndex 16
+S VREvent_TouchPadMove_t 24
+F VREvent_TouchPadMove_t bFingerDown 0
+F VREvent_TouchPadMove_t flSecondsFingerDown 4
+F VREvent_TouchPadMove_t fValueXFirst 8
+F VREvent_TouchPadMove_t fValueYFirst 12
+F VREvent_TouchPadMove_t fValueXRaw 16
+F VREvent_TouchPadMove_t fValueYRaw 20
+S VREvent_Notification_t 16
+F VREvent_Notification_t ulUserValue 0
+F VREvent_Notification_t notificationId 8
+S VREvent_Process_t 12
+F VREvent_Process_t pid 0
+F VREvent_Process_t oldPid 4
+F VREvent_Process_t bForced 8
+F VREvent_Process_t bConnectionLost 9
+S VREvent_Overlay_t 32
+F VREvent_Overlay_t overlayHandle 0
+F VREvent_Overlay_t devicePath 8
+F VREvent_Overlay_t memoryBlockId 16
+F VREvent_Overlay_t cursorIndex 24
+S VREvent_Status_t 4
+F VREvent_Status_t statusState 0
+S VREvent_Keyboard_t 24
+F VREvent_Keyboard_t cNewInput 0
+F VREvent_Keyboard_t uUserValue 8
+F VREvent_Keyboard_t overlayHandle 16
+S VREvent_Ipd_t 4
+F VREvent_Ipd_t ipdMeters 0
+S VREvent_Chaperone_t 16
+F VREvent_Chaperone_t m_nPreviousUniverse_deprecated 0
+F VREvent_Chaperone_t m_nCurrentUniverse 8
+S VREvent_Reserved_t 48
+F VREvent_Reserved_t reserved0 0
+F VREvent_Reserved_t reserved1 8
+F VREvent_Reserved_t reserved2 16
+F VREvent_Reserved_t reserved3 24
+F VREvent_Reserved_t reserved4 32
+F VREvent_Reserved_t reserved5 40
+S VREvent_PerformanceTest_t 4
+F VREvent_PerformanceTest_t m_nFidelityLevel 0
+S VREvent_SeatedZeroPoseReset_t 1
+F VREvent_SeatedZeroPoseReset_t bResetBySystemMenu 0
+S VREvent_Screenshot_t 8
+F VREvent_Screenshot_t handle 0
+F VREvent_Screenshot_t type 4
+S VREvent_ScreenshotProgress_t 4
+F VREvent_ScreenshotProgress_t progress 0
+S VREvent_ApplicationLaunch_t 8
+F VREvent_ApplicationLaunch_t pid 0
+F VREvent_ApplicationLaunch_t unArgsHandle 4
+S VREvent_EditingCameraSurface_t 16
+F VREvent_EditingCameraSurface_t overlayHandle 0
+F VREvent_EditingCameraSurface_t nVisualMode 8
+S VREvent_MessageOverlay_t 4
+F VREvent_MessageOverlay_t unVRMessageOverlayResponse 0
+S VREvent_Property_t 16
+F VREvent_Property_t container 0
+F VREvent_Property_t prop 8
+S VREvent_HapticVibration_t 32
+F VREvent_HapticVibration_t containerHandle 0
+F VREvent_HapticVibration_t componentHandle 8
+F VREvent_HapticVibration_t fDurationSeconds 16
+F VREvent_HapticVibration_t fFrequency 20
+F VREvent_HapticVibration_t fAmplitude 24
+S VREvent_WebConsole_t 8
+F VREvent_WebConsole_t webConsoleHandle 0
+S VREvent_InputBindingLoad_t 32
+F VREvent_InputBindingLoad_t ulAppContainer 0
+F VREvent_InputBindingLoad_t pathMessage 8
+F VREvent_InputBindingLoad_t pathUrl 16
+F VREvent_InputBindingLoad_t pathControllerType 24
+S VREvent_InputActionManifestLoad_t 32
+F VREvent_InputActionManifestLoad_t pathAppKey 0
+F VREvent_InputActionManifestLoad_t pathMessage 8
+F VREvent_InputActionManifestLoad_t pathMessageParam 16
+F VREvent_InputActionManifestLoad_t pathManifestPath 24
+S VREvent_SpatialAnchor_t 4
+F VREvent_SpatialAnchor_t unHandle 0
+S VREvent_ProgressUpdate_t 48
+F VREvent_ProgressUpdate_t ulApplicationPropertyContainer 0
+F VREvent_ProgressUpdate_t pathDevice 8
+F VREvent_ProgressUpdate_t pathInputSource 16
+F VREvent_ProgressUpdate_t pathProgressAction 24
+F VREvent_ProgressUpdate_t pathIcon 32
+F VREvent_ProgressUpdate_t fProgress 40
+S VREvent_ShowUI_t 4
+F VREvent_ShowUI_t eType 0
+S VREvent_ShowDevTools_t 4
+F VREvent_ShowDevTools_t nBrowserIdentifier 0
+S VREvent_HDCPError_t 4
+F VREvent_HDCPError_t eCode 0
+S VREvent_AudioVolumeControl_t 4
+F VREvent_AudioVolumeControl_t fVolumeLevel 0
+S VREvent_AudioMuteControl_t 1
+F VREvent_AudioMuteControl_t bMute 0
+S VREvent_Data_t 48
+S VREvent_t 60
+F VREvent_t eventType 0
+F VREvent_t trackedDeviceIndex 4
+F VREvent_t eventAgeSeconds 8
+F VREvent_t data 12
+S RenderModel_ComponentState_t 100
+F RenderModel_ComponentState_t mTrackingToComponentRenderModel 0
+F RenderModel_ComponentState_t mTrackingToComponentLocal 48
+F RenderModel_ComponentState_t uProperties 96
+S HiddenAreaMesh_t 16
+F HiddenAreaMesh_t pVertexData 0
+F HiddenAreaMesh_t unTriangleCount 8
+S VRControllerAxis_t 8
+F VRControllerAxis_t x 0
+F VRControllerAxis_t y 4
+S VRControllerState_t 60
+F VRControllerState_t unPacketNum 0
+F VRControllerState_t ulButtonPressed 4
+F VRControllerState_t ulButtonTouched 12
+F VRControllerState_t rAxis 20
+S CameraVideoStreamFrameHeader_t 112
+F CameraVideoStreamFrameHeader_t eFrameType 0
+F CameraVideoStreamFrameHeader_t nWidth 4
+F CameraVideoStreamFrameHeader_t nHeight 8
+F CameraVideoStreamFrameHeader_t nBytesPerPixel 12
+F CameraVideoStreamFrameHeader_t nFrameSequence 16
+F CameraVideoStreamFrameHeader_t trackedDevicePose 20
+F CameraVideoStreamFrameHeader_t ulFrameExposureTime 104
+S Compositor_FrameTiming 188
+F Compositor_FrameTiming m_nSize 0
+F Compositor_FrameTiming m_nFrameIndex 4
+F Compositor_FrameTiming m_nNumFramePresents 8
+F Compositor_FrameTiming m_nNumMisPresented 12
+F Compositor_FrameTiming m_nNumDroppedFrames 16
+F Compositor_FrameTiming m_nReprojectionFlags 20
+F Compositor_FrameTiming m_flSystemTimeInSeconds 24
+F Compositor_FrameTiming m_flPreSubmitGpuMs 32
+F Compositor_FrameTiming m_flPostSubmitGpuMs 36
+F Compositor_FrameTiming m_flTotalRenderGpuMs 40
+F Compositor_FrameTiming m_flCompositorRenderGpuMs 44
+F Compositor_FrameTiming m_flCompositorRenderCpuMs 48
+F Compositor_FrameTiming m_flCompositorIdleCpuMs 52
+F Compositor_FrameTiming m_flClientFrameIntervalMs 56
+F Compositor_FrameTiming m_flPresentCallCpuMs 60
+F Compositor_FrameTiming m_flWaitForPresentCpuMs 64
+F Compositor_FrameTiming m_flSubmitFrameMs 68
+F Compositor_FrameTiming m_flWaitGetPosesCalledMs 72
+F Compositor_FrameTiming m_flNewPosesReadyMs 76
+F Compositor_FrameTiming m_flNewFrameReadyMs 80
+F Compositor_FrameTiming m_flCompositorUpdateStartMs 84
+F Compositor_FrameTiming m_flCompositorUpdateEndMs 88
+F Compositor_FrameTiming m_flCompositorRenderStartMs 92
+F Compositor_FrameTiming m_HmdPose 96
+F Compositor_FrameTiming m_nNumVSyncsReadyForUse 176
+F Compositor_FrameTiming m_nNumVSyncsToFirstView 180
+F Compositor_FrameTiming m_flTransferLatencyMs 184
+S Compositor_BenchmarkResults 8
+F Compositor_BenchmarkResults m_flMegaPixelsPerSecond 0
+F Compositor_BenchmarkResults m_flHmdRecommendedMegaPixelsPerSecond 4
+S DriverDirectMode_FrameTiming 20
+F DriverDirectMode_FrameTiming m_nSize 0
+F DriverDirectMode_FrameTiming m_nNumFramePresents 4
+F DriverDirectMode_FrameTiming m_nNumMisPresented 8
+F DriverDirectMode_FrameTiming m_nNumDroppedFrames 12
+F DriverDirectMode_FrameTiming m_nReprojectionFlags 16
+S ImuSample_t 64
+F ImuSample_t fSampleTime 0
+F ImuSample_t vAccel 8
+F ImuSample_t vGyro 32
+F ImuSample_t unOffScaleFlags 56
+S DistortionCoordinate_t 8
+F DistortionCoordinate_t u 0
+F DistortionCoordinate_t v 4
+S AppOverrideKeys_t 16
+F AppOverrideKeys_t pchKey 0
+F AppOverrideKeys_t pchValue 8
+S Compositor_CumulativeStats 112
+F Compositor_CumulativeStats m_nPid 0
+F Compositor_CumulativeStats m_nNumFramePresents 4
+F Compositor_CumulativeStats m_nNumDroppedFrames 8
+F Compositor_CumulativeStats m_nNumReprojectedFrames 12
+F Compositor_CumulativeStats m_nNumFramePresentsOnStartup 16
+F Compositor_CumulativeStats m_nNumDroppedFramesOnStartup 20
+F Compositor_CumulativeStats m_nNumReprojectedFramesOnStartup 24
+F Compositor_CumulativeStats m_nNumLoading 28
+F Compositor_CumulativeStats m_nNumFramePresentsLoading 32
+F Compositor_CumulativeStats m_nNumDroppedFramesLoading 36
+F Compositor_CumulativeStats m_nNumReprojectedFramesLoading 40
+F Compositor_CumulativeStats m_nNumTimedOut 44
+F Compositor_CumulativeStats m_nNumFramePresentsTimedOut 48
+F Compositor_CumulativeStats m_nNumDroppedFramesTimedOut 52
+F Compositor_CumulativeStats m_nNumReprojectedFramesTimedOut 56
+F Compositor_CumulativeStats m_nNumFrameSubmits 60
+F Compositor_CumulativeStats m_flSumCompositorCPUTimeMS 64
+F Compositor_CumulativeStats m_flSumCompositorGPUTimeMS 72
+F Compositor_CumulativeStats m_flSumTargetFrameTimes 80
+F Compositor_CumulativeStats m_flSumApplicationCPUTimeMS 88
+F Compositor_CumulativeStats m_flSumApplicationGPUTimeMS 96
+F Compositor_CumulativeStats m_nNumFramesWithDepth 104
+S Compositor_StageRenderSettings 48
+F Compositor_StageRenderSettings m_PrimaryColor 0
+F Compositor_StageRenderSettings m_SecondaryColor 16
+F Compositor_StageRenderSettings m_flVignetteInnerRadius 32
+F Compositor_StageRenderSettings m_flVignetteOuterRadius 36
+F Compositor_StageRenderSettings m_flFresnelStrength 40
+F Compositor_StageRenderSettings m_bBackfaceCulling 44
+F Compositor_StageRenderSettings m_bGreyscale 45
+F Compositor_StageRenderSettings m_bWireframe 46
+S VROverlayIntersectionParams_t 28
+F VROverlayIntersectionParams_t vSource 0
+F VROverlayIntersectionParams_t vDirection 12
+F VROverlayIntersectionParams_t eOrigin 24
+S VROverlayIntersectionResults_t 36
+F VROverlayIntersectionResults_t vPoint 0
+F VROverlayIntersectionResults_t vNormal 12
+F VROverlayIntersectionResults_t vUVs 24
+F VROverlayIntersectionResults_t fDistance 32
+S IntersectionMaskRectangle_t 16
+F IntersectionMaskRectangle_t m_flTopLeftX 0
+F IntersectionMaskRectangle_t m_flTopLeftY 4
+F IntersectionMaskRectangle_t m_flWidth 8
+F IntersectionMaskRectangle_t m_flHeight 12
+S IntersectionMaskCircle_t 12
+F IntersectionMaskCircle_t m_flCenterX 0
+F IntersectionMaskCircle_t m_flCenterY 4
+F IntersectionMaskCircle_t m_flRadius 8
+S VROverlayIntersectionMaskPrimitive_Data_t 16
+S VROverlayIntersectionMaskPrimitive_t 20
+F VROverlayIntersectionMaskPrimitive_t m_nPrimitiveType 0
+F VROverlayIntersectionMaskPrimitive_t m_Primitive 4
+S VROverlayProjection_t 16
+F VROverlayProjection_t fLeft 0
+F VROverlayProjection_t fRight 4
+F VROverlayProjection_t fTop 8
+F VROverlayProjection_t fBottom 12
+S VROverlayView_t 40
+F VROverlayView_t overlayHandle 0
+F VROverlayView_t texture 8
+F VROverlayView_t textureBounds 24
+S VRVulkanDevice_t 40
+F VRVulkanDevice_t m_pInstance 0
+F VRVulkanDevice_t m_pDevice 8
+F VRVulkanDevice_t m_pPhysicalDevice 16
+F VRVulkanDevice_t m_pQueue 24
+F VRVulkanDevice_t m_uQueueFamilyIndex 32
+S VRNativeDevice_t 16
+F VRNativeDevice_t handle 0
+F VRNativeDevice_t eType 8
+S RenderModel_Vertex_t 32
+F RenderModel_Vertex_t vPosition 0
+F RenderModel_Vertex_t vNormal 12
+F RenderModel_Vertex_t rfTextureCoord 24
+S RenderModel_ControllerMode_State_t 1
+F RenderModel_ControllerMode_State_t bScrollWheelVisible 0
+S NotificationBitmap_t 24
+F NotificationBitmap_t m_pImageData 0
+F NotificationBitmap_t m_nWidth 8
+F NotificationBitmap_t m_nHeight 12
+F NotificationBitmap_t m_nBytesPerPixel 16
+S InputAnalogActionData_t 48
+F InputAnalogActionData_t bActive 0
+F InputAnalogActionData_t activeOrigin 8
+F InputAnalogActionData_t x 16
+F InputAnalogActionData_t y 20
+F InputAnalogActionData_t z 24
+F InputAnalogActionData_t deltaX 28
+F InputAnalogActionData_t deltaY 32
+F InputAnalogActionData_t deltaZ 36
+F InputAnalogActionData_t fUpdateTime 40
+S InputDigitalActionData_t 24
+F InputDigitalActionData_t bActive 0
+F InputDigitalActionData_t activeOrigin 8
+F InputDigitalActionData_t bState 16
+F InputDigitalActionData_t bChanged 17
+F InputDigitalActionData_t fUpdateTime 20
+S InputPoseActionData_t 96
+F InputPoseActionData_t bActive 0
+F InputPoseActionData_t activeOrigin 8
+F InputPoseActionData_t pose 16
+S InputSkeletalActionData_t 16
+F InputSkeletalActionData_t bActive 0
+F InputSkeletalActionData_t activeOrigin 8
+S InputOriginInfo_t 144
+F InputOriginInfo_t devicePath 0
+F InputOriginInfo_t trackedDeviceIndex 8
+F InputOriginInfo_t rchRenderModelComponentName 12
+S InputBindingInfo_t 544
+F InputBindingInfo_t rchDevicePathName 0
+F InputBindingInfo_t rchInputPathName 128
+F InputBindingInfo_t rchModeName 256
+F InputBindingInfo_t rchSlotName 384
+F InputBindingInfo_t rchInputSourceType 512
+S VRActiveActionSet_t 32
+F VRActiveActionSet_t ulActionSet 0
+F VRActiveActionSet_t ulRestrictedToDevice 8
+F VRActiveActionSet_t ulSecondaryActionSet 16
+F VRActiveActionSet_t unPadding 24
+F VRActiveActionSet_t nPriority 28
+S VRSkeletalSummaryData_t 36
+F VRSkeletalSummaryData_t flFingerCurl 0
+F VRSkeletalSummaryData_t flFingerSplay 20
+S SpatialAnchorPose_t 48
+F SpatialAnchorPose_t mAnchorToAbsoluteTracking 0
+S RenderModel_t 28
+F RenderModel_t rVertexData 0
+F RenderModel_t unVertexCount 8
+F RenderModel_t rIndexData 12
+F RenderModel_t unTriangleCount 20
+F RenderModel_t diffuseTextureId 24
+S RenderModel_TextureMap_t 20
+F RenderModel_TextureMap_t unWidth 0
+F RenderModel_TextureMap_t unHeight 2
+F RenderModel_TextureMap_t rubTextureMapData 4
+F RenderModel_TextureMap_t format 12
+F RenderModel_TextureMap_t unMipLevels 16

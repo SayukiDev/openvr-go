@@ -1,0 +1,20 @@
+# OpenVR SDK (ヘッダー・バイナリ)。リポジトリには含めない。
+# 再生成やテストに使う場合は各自で配置する:
+#   git clone https://github.com/ValveSoftware/openvr ref/openvr
+/ref/
+
+# ネイティブライブラリを誤って含めない
+openvr_api.dll
+libopenvr_api.so
+*.dylib
+
+# ビルド成果物
+*.exe
+*.test
+*.out
+/layout.cpp
+/layout
+
+# IDE
+.idea/
+.vscode/
