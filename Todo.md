@@ -4,20 +4,23 @@
 
 ## Linux 実機が必要
 
-- [ ] **Linux で一度も実行していない**。`go test ./openvr` (レイアウト・ABI・変換のテスト) を Linux で通し、
-  SteamVR for Linux に対して `OPENVR_API_PATH=... go test ./openvr -v` と `examples/hmdinfo` を動かす。
-  対象は `packed_linux.go`, `rendermodel_linux.go`, `frametiming_linux.go`, `lib_linux.go`。
-- [ ] **`dlopen` のフラグ (M-3)**: 現在は `RTLD_NOW | RTLD_GLOBAL` (`openvr/lib_linux.go`)。
-  他のネイティブライブラリとのシンボル衝突を避けるには `RTLD_LOCAL` が望ましいが、
-  `libopenvr_api.so` が `vrclient.so` を読み込むときに `RTLD_GLOBAL` が必要かどうかを確認できていない。
-  実機で `RTLD_LOCAL` に変えて `Init` と各インターフェースが動くか確かめてから切り替える。
-- [ ] **レイアウト参照の再確認**: `openvr/testdata/layout_linux.txt` は Windows 上の g++ に `-D__linux__` を
-  付けて作ったもの。Linux の g++ で `openvr/testdata/README.md` の手順を実行し、同じ内容になるか確認する。
+Linux (amd64, SteamVR 2.19.6) で確認済み: `go test ./openvr` (レイアウト・ABI・変換)、`TestFnTableSlots`、
+`TestUtility` / `TestInitError` (SDK 2.15.6 と SteamVR 同梱の `libopenvr_api.so`、`CGO_ENABLED=0` / `1`)、
+`dlopen` の `RTLD_LOCAL` 化、Linux の g++ / clang++ で作ったレイアウト参照が `layout_linux.txt` と一致すること。
+残りは HMD を接続した SteamVR が必要なもの。
+
+- [ ] **HMD 接続状態での実行**: `TestSystem` / `TestOverlay` と `examples/hmdinfo` の `Init` 以降は、
+  HMD が未接続 (`VRInitError_Driver_WirelessHmdNotConnected` / `Init_NoServerForBackgroundApp`) のため
+  通っていない。SteamVR を HMD 接続状態で起動して `OPENVR_API_PATH=... go test ./openvr -v` と
+  `go run ./examples/hmdinfo` を実行する。
 - [ ] **`pack(4)` 構造体の実データ確認**: `PollNextEvent` のイベントデータ、`GetControllerState` のボタンと軸、
   `GetFrameTimings` の複数要素、`LoadRenderModel_Async` / `LoadTexture_Async` の頂点・インデックス・
-  テクスチャが正しく読めるか。
-- [ ] **値渡しの構造体 (System V ABI)**: `TestABI` を Linux で実行する。`HmdColor_t` や `HmdRect2_t` が
-  XMM レジスタで渡る経路は Windows では通らない。
+  テクスチャが正しく読めるか。対象は `packed_linux.go`, `rendermodel_linux.go`, `frametiming_linux.go`
+  (レイアウトと変換の往復は `TestPackedLayout` / `TestPackedRoundTrip` で確認済み)。
+- [ ] **`TestUtility` は vrserver を起動する**: Linux では `VRApplication_Utility` の `Init` が vrserver を
+  ヘッドレスで起動し (vrmonitor / vrcompositor は起動しない)、`Shutdown` の数秒後に終了する。
+  Windows でも同じかは未確認。「SteamVR を勝手に起動しない」方針に照らして、このテストを別の環境変数で
+  有効化する形にするか決める (今は `OPENVR_API_PATH` を設定したときだけ走る)。
 
 ## HMD を接続した SteamVR が必要 (Windows)
 
@@ -52,7 +55,6 @@
 
 - [ ] **CI (L-2)**: `.github/workflows/test.yml` (ubuntu / windows で build・vet・test) を追加したが、
   GitHub リポジトリが無いので一度も実行していない。push 後に通るか確認する。
-  Linux ジョブが通れば上の「Linux で一度も実行していない」のうち SteamVR 不要の部分は解消する。
 - [ ] **arm64**: windows/arm64 と linux/arm64 はビルドできるが未実行。対応を謳うなら実機か CI で確認し、
   無理ならビルドタグで amd64 に限定する (M-6)。
 - [ ] **未使用コードの機械的な検出**: `deadcode` / `staticcheck` は実行できていない (検索での確認のみ)。

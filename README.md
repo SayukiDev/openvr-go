@@ -11,7 +11,7 @@
 | OS | 状態 |
 | --- | --- |
 | windows/amd64 | 実機 (SteamVR) で動作確認済み |
-| linux/amd64 | ビルドと構造体レイアウトの検証のみ。**実機では未確認** |
+| linux/amd64 | SteamVR 2.19 で確認 (HMD 接続が必要な経路は未確認) |
 
 64-bit (amd64 / arm64) の Windows と Linux 以外ではコンパイルエラーになります。arm64 は未確認です。
 未確認の項目は [Todo.md](Todo.md) にまとめています。

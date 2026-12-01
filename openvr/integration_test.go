@@ -25,8 +25,10 @@ func needRuntime(t *testing.T) {
 	}
 }
 
-// TestUtility uses VRApplication_Utility, which neither needs an HMD nor
-// starts vrserver, to exercise the function tables.
+// TestUtility uses VRApplication_Utility, which does not need an HMD, to
+// exercise the function tables. On Linux the runtime starts a headless
+// vrserver (no vrmonitor, no compositor) for it, which exits by itself a few
+// seconds after Shutdown.
 func TestUtility(t *testing.T) {
 	needRuntime(t)
 	if p, err := RuntimePath(); err != nil || p == "" {
@@ -117,6 +119,8 @@ func TestUtility(t *testing.T) {
 // TestInitError checks the error returned when no runtime connection can be made.
 func TestInitError(t *testing.T) {
 	needRuntime(t)
+	// The error is not always Init_NoServerForBackgroundApp: the vrserver
+	// started by TestUtility may still be alive and report a driver error.
 	err := Init(VRApplicationBackground)
 	if err == nil {
 		// SteamVR is running; nothing to check here.
@@ -140,7 +144,7 @@ func TestInitError(t *testing.T) {
 func TestSystem(t *testing.T) {
 	needRuntime(t)
 	if err := Init(VRApplicationBackground); err != nil {
-		t.Skip("SteamVR not running:", err)
+		t.Skip("SteamVR not running or no HMD:", err)
 	}
 	defer Shutdown()
 	sys := VRSystem()
@@ -173,7 +177,7 @@ func TestSystem(t *testing.T) {
 func TestOverlay(t *testing.T) {
 	needRuntime(t)
 	if err := Init(VRApplicationBackground); err != nil {
-		t.Skip("SteamVR not running:", err)
+		t.Skip("SteamVR not running or no HMD:", err)
 	}
 	defer Shutdown()
 	overlay := VROverlay()

@@ -22,4 +22,4 @@ g++ -std=c++17 -Wno-invalid-offsetof -D__linux__ -I ref/openvr/headers layout.cp
 `openvr.h` の構造体は固定幅の型だけを使うので、x86-64 ではレイアウトの違いは
 `#if defined(__linux__) || defined(__APPLE__)` で囲まれた `#pragma pack(4)` だけになる。
 そのため Linux 用の参照も `-D__linux__` を付けて同じコンパイラで作っている
-(Linux 上の g++ でそのままビルドしても同じ結果になるはず)。
+(Linux 上の g++ 16 / clang++ で `-D__linux__` なしでビルドして、同じ結果になることを確認済み)。
