@@ -162,6 +162,8 @@ const (
 	PropReserved1058                                  ETrackedDeviceProperty = 1058    // Prop_Reserved_1058
 	PropReserved1059                                  ETrackedDeviceProperty = 1059    // Prop_Reserved_1059
 	PropReserved1060                                  ETrackedDeviceProperty = 1060    // Prop_Reserved_1060
+	PropReserved1061                                  ETrackedDeviceProperty = 1061    // Prop_Reserved_1061
+	PropReserved1062                                  ETrackedDeviceProperty = 1062    // Prop_Reserved_1062
 	PropReportsTimeSinceVSyncBool                     ETrackedDeviceProperty = 2000    // Prop_ReportsTimeSinceVSync_Bool
 	PropSecondsFromVsyncToPhotonsFloat                ETrackedDeviceProperty = 2001    // Prop_SecondsFromVsyncToPhotons_Float
 	PropDisplayFrequencyFloat                         ETrackedDeviceProperty = 2002    // Prop_DisplayFrequency_Float
@@ -256,6 +258,7 @@ const (
 	PropForceSystemLayerUseAppPosesBool               ETrackedDeviceProperty = 2096    // Prop_ForceSystemLayerUseAppPoses_Bool
 	PropDashboardLinkSupportInt32                     ETrackedDeviceProperty = 2097    // Prop_DashboardLinkSupport_Int32
 	PropDisplayMinUIAnalogGainFloat                   ETrackedDeviceProperty = 2098    // Prop_DisplayMinUIAnalogGain_Float
+	PropHmdBlankOnFramerateChangeBool                 ETrackedDeviceProperty = 2099    // Prop_Hmd_BlankOnFramerateChange_Bool
 	PropIpdUIRangeMinMetersFloat                      ETrackedDeviceProperty = 2100    // Prop_IpdUIRangeMinMeters_Float
 	PropIpdUIRangeMaxMetersFloat                      ETrackedDeviceProperty = 2101    // Prop_IpdUIRangeMaxMeters_Float
 	PropHmdSupportsHDCP14LegacyCompatBool             ETrackedDeviceProperty = 2102    // Prop_Hmd_SupportsHDCP14LegacyCompat_Bool
@@ -273,6 +276,12 @@ const (
 	PropHmdAllowSupersampleFilteringBool              ETrackedDeviceProperty = 2115    // Prop_Hmd_AllowSupersampleFiltering_Bool
 	PropHmdAllowsClientToControlTextureIndex          ETrackedDeviceProperty = 2116    // Prop_Hmd_AllowsClientToControlTextureIndex
 	PropReserved2117                                  ETrackedDeviceProperty = 2117    // Prop_Reserved_2117
+	PropHmdRecommendedResolutionPixelsStepsInt32      ETrackedDeviceProperty = 2118    // Prop_Hmd_RecommendedResolutionPixelsSteps_Int32
+	PropReserved2119                                  ETrackedDeviceProperty = 2119    // Prop_Reserved_2119
+	PropHmdAppPreferencesSectionNameString            ETrackedDeviceProperty = 2120    // Prop_Hmd_AppPreferencesSectionName_String
+	PropHmdRecommendedResolutionIsPerAppBool          ETrackedDeviceProperty = 2121    // Prop_Hmd_RecommendedResolutionIsPerApp_Bool
+	PropHmdCameraSettingsModelInt32                   ETrackedDeviceProperty = 2122    // Prop_Hmd_CameraSettingsModel_Int32
+	PropHmdMaxRefreshRateForAppRenderModelsFloat      ETrackedDeviceProperty = 2123    // Prop_Hmd_MaxRefreshRateForAppRenderModels_Float
 	PropDriverRequestedMuraCorrectionModeInt32        ETrackedDeviceProperty = 2200    // Prop_DriverRequestedMuraCorrectionMode_Int32
 	PropDriverRequestedMuraFeatherInnerLeftInt32      ETrackedDeviceProperty = 2201    // Prop_DriverRequestedMuraFeather_InnerLeft_Int32
 	PropDriverRequestedMuraFeatherInnerRightInt32     ETrackedDeviceProperty = 2202    // Prop_DriverRequestedMuraFeather_InnerRight_Int32
@@ -294,6 +303,8 @@ const (
 	PropAudioDriverRecordingMuteBool                  ETrackedDeviceProperty = 2309    // Prop_Audio_DriverRecordingMute_Bool
 	PropAudioPipewirePlaybackNodeInt32                ETrackedDeviceProperty = 2400    // Prop_Audio_PipewirePlaybackNode_Int32
 	PropAudioPipewireRecordingNodeInt32               ETrackedDeviceProperty = 2401    // Prop_Audio_PipewireRecordingNode_Int32
+	PropHmdForceRoomViewOutsideChaperoneBool          ETrackedDeviceProperty = 2500    // Prop_Hmd_ForceRoomViewOutsideChaperone_Bool
+	PropHmdAllowHeadCenterOffsetBool                  ETrackedDeviceProperty = 2501    // Prop_Hmd_AllowHeadCenterOffset_Bool
 	PropAttachedDeviceIdString                        ETrackedDeviceProperty = 3000    // Prop_AttachedDeviceId_String
 	PropSupportedButtonsUint64                        ETrackedDeviceProperty = 3001    // Prop_SupportedButtons_Uint64
 	PropAxis0TypeInt32                                ETrackedDeviceProperty = 3002    // Prop_Axis0Type_Int32
@@ -302,6 +313,7 @@ const (
 	PropAxis3TypeInt32                                ETrackedDeviceProperty = 3005    // Prop_Axis3Type_Int32
 	PropAxis4TypeInt32                                ETrackedDeviceProperty = 3006    // Prop_Axis4Type_Int32
 	PropControllerRoleHintInt32                       ETrackedDeviceProperty = 3007    // Prop_ControllerRoleHint_Int32
+	PropReserved3008                                  ETrackedDeviceProperty = 3008    // Prop_Reserved_3008
 	PropFieldOfViewLeftDegreesFloat                   ETrackedDeviceProperty = 4000    // Prop_FieldOfViewLeftDegrees_Float
 	PropFieldOfViewRightDegreesFloat                  ETrackedDeviceProperty = 4001    // Prop_FieldOfViewRightDegrees_Float
 	PropFieldOfViewTopDegreesFloat                    ETrackedDeviceProperty = 4002    // Prop_FieldOfViewTopDegrees_Float
@@ -337,6 +349,7 @@ const (
 	PropSupportsXrEyeGazeInteractionBool              ETrackedDeviceProperty = 6009    // Prop_SupportsXrEyeGazeInteraction_Bool
 	PropDeviceHasNoIMUBool                            ETrackedDeviceProperty = 6010    // Prop_DeviceHasNoIMU_Bool
 	PropUseAdvancedPredictionBool                     ETrackedDeviceProperty = 6011    // Prop_UseAdvancedPrediction_Bool
+	PropReserved6012                                  ETrackedDeviceProperty = 6012    // Prop_Reserved_6012
 	PropControllerTypeString                          ETrackedDeviceProperty = 7000    // Prop_ControllerType_String
 	PropControllerHandSelectionPriorityInt32          ETrackedDeviceProperty = 7002    // Prop_ControllerHandSelectionPriority_Int32
 	PropVendorSpecificReservedStart                   ETrackedDeviceProperty = 10000   // Prop_VendorSpecific_Reserved_Start
@@ -431,26 +444,37 @@ const (
 	HmdTrackingStyleInsideOutCameras EHmdTrackingStyle = 3 // HmdTrackingStyle_InsideOutCameras
 )
 
+// ECameraSettingsModel is the ECameraSettingsModel enum.
+type ECameraSettingsModel int32
+
+const (
+	ECameraSettingsModelDefault    ECameraSettingsModel = 0 // ECameraSettingsModel_Default
+	ECameraSettingsModelSteamFrame ECameraSettingsModel = 1 // ECameraSettingsModel_SteamFrame
+)
+
 // EVRSubmitFlags is the EVRSubmitFlags enum.
 type EVRSubmitFlags int32
 
 const (
-	SubmitDefault                      EVRSubmitFlags = 0      // Submit_Default
-	SubmitLensDistortionAlreadyApplied EVRSubmitFlags = 1      // Submit_LensDistortionAlreadyApplied
-	SubmitGlRenderBuffer               EVRSubmitFlags = 2      // Submit_GlRenderBuffer
-	SubmitReserved                     EVRSubmitFlags = 4      // Submit_Reserved
-	SubmitTextureWithPose              EVRSubmitFlags = 8      // Submit_TextureWithPose
-	SubmitTextureWithDepth             EVRSubmitFlags = 16     // Submit_TextureWithDepth
-	SubmitFrameDiscontinuity           EVRSubmitFlags = 32     // Submit_FrameDiscontinuity
-	SubmitVulkanTextureWithArrayData   EVRSubmitFlags = 64     // Submit_VulkanTextureWithArrayData
-	SubmitGlArrayTexture               EVRSubmitFlags = 128    // Submit_GlArrayTexture
-	SubmitIsEgl                        EVRSubmitFlags = 256    // Submit_IsEgl
-	SubmitTextureWithMotion            EVRSubmitFlags = 536    // Submit_TextureWithMotion
-	SubmitReserved2                    EVRSubmitFlags = 32768  // Submit_Reserved2
-	SubmitReserved3                    EVRSubmitFlags = 65536  // Submit_Reserved3
-	SubmitReserved4                    EVRSubmitFlags = 131072 // Submit_Reserved4
-	SubmitReserved5                    EVRSubmitFlags = 262144 // Submit_Reserved5
-	SubmitReserved6                    EVRSubmitFlags = 524288 // Submit_Reserved6
+	SubmitDefault                      EVRSubmitFlags = 0       // Submit_Default
+	SubmitLensDistortionAlreadyApplied EVRSubmitFlags = 1       // Submit_LensDistortionAlreadyApplied
+	SubmitGlRenderBuffer               EVRSubmitFlags = 2       // Submit_GlRenderBuffer
+	SubmitReserved                     EVRSubmitFlags = 4       // Submit_Reserved
+	SubmitTextureWithPose              EVRSubmitFlags = 8       // Submit_TextureWithPose
+	SubmitTextureWithDepth             EVRSubmitFlags = 16      // Submit_TextureWithDepth
+	SubmitTextureWithPoseAndDepth      EVRSubmitFlags = 24      // Submit_TextureWithPoseAndDepth
+	SubmitFrameDiscontinuity           EVRSubmitFlags = 32      // Submit_FrameDiscontinuity
+	SubmitVulkanTextureWithArrayData   EVRSubmitFlags = 64      // Submit_VulkanTextureWithArrayData
+	SubmitGlArrayTexture               EVRSubmitFlags = 128     // Submit_GlArrayTexture
+	SubmitIsEgl                        EVRSubmitFlags = 256     // Submit_IsEgl
+	SubmitTextureWithMotion            EVRSubmitFlags = 536     // Submit_TextureWithMotion
+	SubmitReserved2                    EVRSubmitFlags = 32768   // Submit_Reserved2
+	SubmitReserved3                    EVRSubmitFlags = 65536   // Submit_Reserved3
+	SubmitReserved4                    EVRSubmitFlags = 131072  // Submit_Reserved4
+	SubmitReserved5                    EVRSubmitFlags = 262144  // Submit_Reserved5
+	SubmitReserved6                    EVRSubmitFlags = 524288  // Submit_Reserved6
+	SubmitReserved7                    EVRSubmitFlags = 1048576 // Submit_Reserved7
+	SubmitReserved8                    EVRSubmitFlags = 2097152 // Submit_Reserved8
 )
 
 // EVRState is the EVRState enum.
@@ -497,19 +521,19 @@ const (
 	VREventMouseMove                                 EVREventType = 300   // VREvent_MouseMove
 	VREventMouseButtonDown                           EVREventType = 301   // VREvent_MouseButtonDown
 	VREventMouseButtonUp                             EVREventType = 302   // VREvent_MouseButtonUp
-	VREventFocusEnter                                EVREventType = 303   // VREvent_FocusEnter
-	VREventFocusLeave                                EVREventType = 304   // VREvent_FocusLeave
+	VREventMouseEnter                                EVREventType = 303   // VREvent_MouseEnter
+	VREventMouseLeave                                EVREventType = 304   // VREvent_MouseLeave
 	VREventScrollDiscrete                            EVREventType = 305   // VREvent_ScrollDiscrete
 	VREventTouchPadMove                              EVREventType = 306   // VREvent_TouchPadMove
-	VREventOverlayFocusChanged                       EVREventType = 307   // VREvent_OverlayFocusChanged
+	VREventOverlayMouseFocusChanged                  EVREventType = 307   // VREvent_OverlayMouseFocusChanged
 	VREventReloadOverlays                            EVREventType = 308   // VREvent_ReloadOverlays
 	VREventScrollSmooth                              EVREventType = 309   // VREvent_ScrollSmooth
 	VREventLockMousePosition                         EVREventType = 310   // VREvent_LockMousePosition
 	VREventUnlockMousePosition                       EVREventType = 311   // VREvent_UnlockMousePosition
-	VREventInputFocusCaptured                        EVREventType = 400   // VREvent_InputFocusCaptured
-	VREventInputFocusReleased                        EVREventType = 401   // VREvent_InputFocusReleased
+	VREventVRInputFocusCapturedDEPRECATED            EVREventType = 400   // VREvent_VRInputFocusCaptured_DEPRECATED
+	VREventVRInputFocusReleasedDEPRECATED            EVREventType = 401   // VREvent_VRInputFocusReleased_DEPRECATED
 	VREventSceneApplicationChanged                   EVREventType = 404   // VREvent_SceneApplicationChanged
-	VREventInputFocusChanged                         EVREventType = 406   // VREvent_InputFocusChanged
+	VREventVRInputFocusChanged                       EVREventType = 406   // VREvent_VRInputFocusChanged
 	VREventSceneApplicationUsingWrongGraphicsAdapter EVREventType = 408   // VREvent_SceneApplicationUsingWrongGraphicsAdapter
 	VREventActionBindingReloaded                     EVREventType = 409   // VREvent_ActionBindingReloaded
 	VREventHideRenderModels                          EVREventType = 410   // VREvent_HideRenderModels
@@ -526,13 +550,10 @@ const (
 	VREventImageLoaded                               EVREventType = 508   // VREvent_ImageLoaded
 	VREventShowKeyboard                              EVREventType = 509   // VREvent_ShowKeyboard
 	VREventHideKeyboard                              EVREventType = 510   // VREvent_HideKeyboard
-	VREventOverlayGamepadFocusGained                 EVREventType = 511   // VREvent_OverlayGamepadFocusGained
-	VREventOverlayGamepadFocusLost                   EVREventType = 512   // VREvent_OverlayGamepadFocusLost
 	VREventOverlaySharedTextureChanged               EVREventType = 513   // VREvent_OverlaySharedTextureChanged
 	VREventScreenshotTriggered                       EVREventType = 516   // VREvent_ScreenshotTriggered
 	VREventImageFailed                               EVREventType = 517   // VREvent_ImageFailed
 	VREventDashboardOverlayCreated                   EVREventType = 518   // VREvent_DashboardOverlayCreated
-	VREventSwitchGamepadFocus                        EVREventType = 519   // VREvent_SwitchGamepadFocus
 	VREventRequestScreenshot                         EVREventType = 520   // VREvent_RequestScreenshot
 	VREventScreenshotTaken                           EVREventType = 521   // VREvent_ScreenshotTaken
 	VREventScreenshotFailed                          EVREventType = 522   // VREvent_ScreenshotFailed
@@ -551,17 +572,16 @@ const (
 	VREventDashboardThumbChanged                     EVREventType = 535   // VREvent_DashboardThumbChanged
 	VREventDesktopMightBeVisible                     EVREventType = 536   // VREvent_DesktopMightBeVisible
 	VREventDesktopMightBeHidden                      EVREventType = 537   // VREvent_DesktopMightBeHidden
-	VREventMutualSteamCapabilitiesChanged            EVREventType = 538   // VREvent_MutualSteamCapabilitiesChanged
+	VREventCapabilitiesChanged                       EVREventType = 538   // VREvent_CapabilitiesChanged
 	VREventOverlayCreated                            EVREventType = 539   // VREvent_OverlayCreated
 	VREventOverlayDestroyed                          EVREventType = 540   // VREvent_OverlayDestroyed
 	VREventOverlayNameChanged                        EVREventType = 544   // VREvent_OverlayNameChanged
 	VREventTrackingRecordingStarted                  EVREventType = 541   // VREvent_TrackingRecordingStarted
 	VREventTrackingRecordingStopped                  EVREventType = 542   // VREvent_TrackingRecordingStopped
 	VREventSetTrackingRecordingPath                  EVREventType = 543   // VREvent_SetTrackingRecordingPath
-	VREventReserved0560                              EVREventType = 560   // VREvent_Reserved_0560
-	VREventReserved0561                              EVREventType = 561   // VREvent_Reserved_0561
 	VREventReserved0562                              EVREventType = 562   // VREvent_Reserved_0562
 	VREventReserved0563                              EVREventType = 563   // VREvent_Reserved_0563
+	VREventReserved0564                              EVREventType = 564   // VREvent_Reserved_0564
 	VREventNotificationShown                         EVREventType = 600   // VREvent_Notification_Shown
 	VREventNotificationHidden                        EVREventType = 601   // VREvent_Notification_Hidden
 	VREventNotificationBeginInteraction              EVREventType = 602   // VREvent_Notification_BeginInteraction
@@ -573,6 +593,7 @@ const (
 	VREventRestartRequested                          EVREventType = 705   // VREvent_RestartRequested
 	VREventInvalidateSwapTextureSets                 EVREventType = 706   // VREvent_InvalidateSwapTextureSets
 	VREventRequestDisconnectWirelessHMD              EVREventType = 707   // VREvent_RequestDisconnectWirelessHMD
+	VREventReloadShaders                             EVREventType = 708   // VREvent_ReloadShaders
 	VREventChaperoneDataHasChanged                   EVREventType = 800   // VREvent_ChaperoneDataHasChanged
 	VREventChaperoneUniverseHasChanged               EVREventType = 801   // VREvent_ChaperoneUniverseHasChanged
 	VREventChaperoneTempDataHasChanged               EVREventType = 802   // VREvent_ChaperoneTempDataHasChanged
@@ -588,7 +609,12 @@ const (
 	VREventReserved0812                              EVREventType = 812   // VREvent_Reserved_0812
 	VREventReserved0813                              EVREventType = 813   // VREvent_Reserved_0813
 	VREventReserved0814                              EVREventType = 814   // VREvent_Reserved_0814
+	VREventReserved0815                              EVREventType = 815   // VREvent_Reserved_0815
+	VREventReserved0816                              EVREventType = 816   // VREvent_Reserved_0816
 	VREventAudioSettingsHaveChanged                  EVREventType = 820   // VREvent_AudioSettingsHaveChanged
+	VREventReserved0825                              EVREventType = 825   // VREvent_Reserved_0825
+	VREventReserved0830                              EVREventType = 830   // VREvent_Reserved_0830
+	VREventReserved0831                              EVREventType = 831   // VREvent_Reserved_0831
 	VREventBackgroundSettingHasChanged               EVREventType = 850   // VREvent_BackgroundSettingHasChanged
 	VREventCameraSettingsHaveChanged                 EVREventType = 851   // VREvent_CameraSettingsHaveChanged
 	VREventReprojectionSettingHasChanged             EVREventType = 852   // VREvent_ReprojectionSettingHasChanged
@@ -613,6 +639,7 @@ const (
 	VREventOtherSectionSettingChanged                EVREventType = 871   // VREvent_OtherSectionSettingChanged
 	VREventAnyDriverSettingsChanged                  EVREventType = 872   // VREvent_AnyDriverSettingsChanged
 	VREventReserved0873                              EVREventType = 873   // VREvent_Reserved_0873
+	VREventReserved0874                              EVREventType = 874   // VREvent_Reserved_0874
 	VREventStatusUpdate                              EVREventType = 900   // VREvent_StatusUpdate
 	VREventWebInterfaceInstallDriverCompleted        EVREventType = 950   // VREvent_WebInterface_InstallDriverCompleted
 	VREventMCImageUpdated                            EVREventType = 1000  // VREvent_MCImageUpdated
@@ -638,6 +665,7 @@ const (
 	VREventCompositorDisplayModeNotSupported         EVREventType = 1418  // VREvent_Compositor_DisplayModeNotSupported
 	VREventCompositorStageOverrideReady              EVREventType = 1419  // VREvent_Compositor_StageOverrideReady
 	VREventCompositorRequestDisconnectReconnect      EVREventType = 1420  // VREvent_Compositor_RequestDisconnectReconnect
+	VREventCompositorStageOverrideCleared            EVREventType = 1421  // VREvent_Compositor_StageOverrideCleared
 	VREventTrackedCameraStartVideoStream             EVREventType = 1500  // VREvent_TrackedCamera_StartVideoStream
 	VREventTrackedCameraStopVideoStream              EVREventType = 1501  // VREvent_TrackedCamera_StopVideoStream
 	VREventTrackedCameraPauseVideoStream             EVREventType = 1502  // VREvent_TrackedCamera_PauseVideoStream
@@ -1083,21 +1111,32 @@ func (e EVROverlayError) Err() error {
 type EVRApplicationType int32
 
 const (
-	VRApplicationOther          EVRApplicationType = 0  // VRApplication_Other
-	VRApplicationScene          EVRApplicationType = 1  // VRApplication_Scene
-	VRApplicationOverlay        EVRApplicationType = 2  // VRApplication_Overlay
-	VRApplicationBackground     EVRApplicationType = 3  // VRApplication_Background
-	VRApplicationUtility        EVRApplicationType = 4  // VRApplication_Utility
-	VRApplicationVRMonitor      EVRApplicationType = 5  // VRApplication_VRMonitor
-	VRApplicationSteamWatchdog  EVRApplicationType = 6  // VRApplication_SteamWatchdog
-	VRApplicationBootstrapper   EVRApplicationType = 7  // VRApplication_Bootstrapper
-	VRApplicationWebHelper      EVRApplicationType = 8  // VRApplication_WebHelper
-	VRApplicationOpenXRInstance EVRApplicationType = 9  // VRApplication_OpenXRInstance
-	VRApplicationOpenXRScene    EVRApplicationType = 10 // VRApplication_OpenXRScene
-	VRApplicationOpenXROverlay  EVRApplicationType = 11 // VRApplication_OpenXROverlay
-	VRApplicationPrism          EVRApplicationType = 12 // VRApplication_Prism
-	VRApplicationRoomView       EVRApplicationType = 13 // VRApplication_RoomView
-	VRApplicationMax            EVRApplicationType = 14 // VRApplication_Max
+	VRApplicationOther              EVRApplicationType = 0  // VRApplication_Other
+	VRApplicationScene              EVRApplicationType = 1  // VRApplication_Scene
+	VRApplicationOverlay            EVRApplicationType = 2  // VRApplication_Overlay
+	VRApplicationBackground         EVRApplicationType = 3  // VRApplication_Background
+	VRApplicationUtility            EVRApplicationType = 4  // VRApplication_Utility
+	VRApplicationVRMonitor          EVRApplicationType = 5  // VRApplication_VRMonitor
+	VRApplicationSteamWatchdog      EVRApplicationType = 6  // VRApplication_SteamWatchdog
+	VRApplicationBootstrapper       EVRApplicationType = 7  // VRApplication_Bootstrapper
+	VRApplicationWebHelper          EVRApplicationType = 8  // VRApplication_WebHelper
+	VRApplicationOpenXRInstance     EVRApplicationType = 9  // VRApplication_OpenXRInstance
+	VRApplicationOpenXRScene        EVRApplicationType = 10 // VRApplication_OpenXRScene
+	VRApplicationOpenXROverlay      EVRApplicationType = 11 // VRApplication_OpenXROverlay
+	VRApplicationPrism              EVRApplicationType = 12 // VRApplication_Prism
+	VRApplicationRoomView           EVRApplicationType = 13 // VRApplication_RoomView
+	VRApplicationRuntimeInformation EVRApplicationType = 14 // VRApplication_RuntimeInformation
+	VRApplicationMax                EVRApplicationType = 15 // VRApplication_Max
+)
+
+// EVRPlatformFamily is the EVRPlatformFamily enum.
+type EVRPlatformFamily int32
+
+const (
+	VRPlatformUnknown EVRPlatformFamily = 0 // VRPlatform_Unknown
+	VRPlatformWindows EVRPlatformFamily = 1 // VRPlatform_Windows
+	VRPlatformLinux   EVRPlatformFamily = 2 // VRPlatform_Linux
+	VRPlatformAndroid EVRPlatformFamily = 3 // VRPlatform_Android
 )
 
 // EVRFirmwareError is the EVRFirmwareError enum.
@@ -1270,6 +1309,7 @@ const (
 	VRInitErrorInitVRDashboardPathFailure                                  EVRInitError = 167  // VRInitError_Init_VRDashboardPathFailure
 	VRInitErrorInitInstallationTooOld                                      EVRInitError = 168  // VRInitError_Init_InstallationTooOld
 	VRInitErrorInitClientVersionAlreadyProvided                            EVRInitError = 169  // VRInitError_Init_ClientVersionAlreadyProvided
+	VRInitErrorInitNotAvailableToRuntimeInformationApps                    EVRInitError = 171  // VRInitError_Init_NotAvailableToRuntimeInformationApps
 	VRInitErrorDriverFailed                                                EVRInitError = 200  // VRInitError_Driver_Failed
 	VRInitErrorDriverUnknown                                               EVRInitError = 201  // VRInitError_Driver_Unknown
 	VRInitErrorDriverHmdUnknown                                            EVRInitError = 202  // VRInitError_Driver_HmdUnknown
@@ -1285,6 +1325,7 @@ const (
 	VRInitErrorDriverHmdDisplayNotFoundLaptop                              EVRInitError = 213  // VRInitError_Driver_HmdDisplayNotFoundLaptop
 	VRInitErrorDriverPeerDriverNotInstalled                                EVRInitError = 214  // VRInitError_Driver_PeerDriverNotInstalled
 	VRInitErrorDriverWirelessHmdNotConnected                               EVRInitError = 215  // VRInitError_Driver_WirelessHmdNotConnected
+	VRInitErrorDriverWirelessHmdNotConnectedAndNoSteam                     EVRInitError = 216  // VRInitError_Driver_WirelessHmdNotConnectedAndNoSteam
 	VRInitErrorIPCServerInitFailed                                         EVRInitError = 300  // VRInitError_IPC_ServerInitFailed
 	VRInitErrorIPCConnectFailed                                            EVRInitError = 301  // VRInitError_IPC_ConnectFailed
 	VRInitErrorIPCSharedStateInitFailed                                    EVRInitError = 302  // VRInitError_IPC_SharedStateInitFailed
@@ -1419,6 +1460,8 @@ const (
 	VRInitErrorVendorSpecificVRLinkOutdatedDriverMESA                      EVRInitError = 1200 // VRInitError_VendorSpecific_VRLink_OutdatedDriverMESA
 	VRInitErrorVendorSpecificVRLinkOutdatedDriverNVIDIA                    EVRInitError = 1201 // VRInitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA
 	VRInitErrorVendorSpecificVRLinkNoVideoSupport                          EVRInitError = 1202 // VRInitError_VendorSpecific_VRLink_NoVideoSupport
+	VRInitErrorVendorSpecificVRLinkNoAdapterFound                          EVRInitError = 1203 // VRInitError_VendorSpecific_VRLink_NoAdapterFound
+	VRInitErrorVendorSpecificVRLinkNoEncoderSupport                        EVRInitError = 1204 // VRInitError_VendorSpecific_VRLink_NoEncoderSupport
 	VRInitErrorSteamSteamInstallationNotFound                              EVRInitError = 2000 // VRInitError_Steam_SteamInstallationNotFound
 	VRInitErrorLastError                                                   EVRInitError = 2001 // VRInitError_LastError
 )
@@ -1570,6 +1613,8 @@ func (e EVRInitError) String() string {
 		return "VRInitError_Init_InstallationTooOld"
 	case VRInitErrorInitClientVersionAlreadyProvided:
 		return "VRInitError_Init_ClientVersionAlreadyProvided"
+	case VRInitErrorInitNotAvailableToRuntimeInformationApps:
+		return "VRInitError_Init_NotAvailableToRuntimeInformationApps"
 	case VRInitErrorDriverFailed:
 		return "VRInitError_Driver_Failed"
 	case VRInitErrorDriverUnknown:
@@ -1600,6 +1645,8 @@ func (e EVRInitError) String() string {
 		return "VRInitError_Driver_PeerDriverNotInstalled"
 	case VRInitErrorDriverWirelessHmdNotConnected:
 		return "VRInitError_Driver_WirelessHmdNotConnected"
+	case VRInitErrorDriverWirelessHmdNotConnectedAndNoSteam:
+		return "VRInitError_Driver_WirelessHmdNotConnectedAndNoSteam"
 	case VRInitErrorIPCServerInitFailed:
 		return "VRInitError_IPC_ServerInitFailed"
 	case VRInitErrorIPCConnectFailed:
@@ -1868,6 +1915,10 @@ func (e EVRInitError) String() string {
 		return "VRInitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA"
 	case VRInitErrorVendorSpecificVRLinkNoVideoSupport:
 		return "VRInitError_VendorSpecific_VRLink_NoVideoSupport"
+	case VRInitErrorVendorSpecificVRLinkNoAdapterFound:
+		return "VRInitError_VendorSpecific_VRLink_NoAdapterFound"
+	case VRInitErrorVendorSpecificVRLinkNoEncoderSupport:
+		return "VRInitError_VendorSpecific_VRLink_NoEncoderSupport"
 	case VRInitErrorSteamSteamInstallationNotFound:
 		return "VRInitError_Steam_SteamInstallationNotFound"
 	case VRInitErrorLastError:
@@ -2170,6 +2221,7 @@ const (
 	VRApplicationPropertyWantsCompositorPauseInStandbyBool EVRApplicationProperty = 64 // VRApplicationProperty_WantsCompositorPauseInStandby_Bool
 	VRApplicationPropertyIsHiddenBool                      EVRApplicationProperty = 65 // VRApplicationProperty_IsHidden_Bool
 	VRApplicationPropertyLastLaunchTimeUint64              EVRApplicationProperty = 70 // VRApplicationProperty_LastLaunchTime_Uint64
+	VRApplicationPropertyPlatformFamilyUint64              EVRApplicationProperty = 71 // VRApplicationProperty_PlatformFamily_Uint64
 )
 
 // EVRSceneApplicationState is the EVRSceneApplicationState enum.
@@ -2323,31 +2375,33 @@ const (
 type VROverlayFlags int32
 
 const (
-	VROverlayFlagsNoDashboardTab                     VROverlayFlags = 8         // VROverlayFlags_NoDashboardTab
-	VROverlayFlagsSendVRDiscreteScrollEvents         VROverlayFlags = 64        // VROverlayFlags_SendVRDiscreteScrollEvents
-	VROverlayFlagsSendVRTouchpadEvents               VROverlayFlags = 128       // VROverlayFlags_SendVRTouchpadEvents
-	VROverlayFlagsShowTouchPadScrollWheel            VROverlayFlags = 256       // VROverlayFlags_ShowTouchPadScrollWheel
-	VROverlayFlagsTransferOwnershipToInternalProcess VROverlayFlags = 512       // VROverlayFlags_TransferOwnershipToInternalProcess
-	VROverlayFlagsSideBySideParallel                 VROverlayFlags = 1024      // VROverlayFlags_SideBySide_Parallel
-	VROverlayFlagsSideBySideCrossed                  VROverlayFlags = 2048      // VROverlayFlags_SideBySide_Crossed
-	VROverlayFlagsPanorama                           VROverlayFlags = 4096      // VROverlayFlags_Panorama
-	VROverlayFlagsStereoPanorama                     VROverlayFlags = 8192      // VROverlayFlags_StereoPanorama
-	VROverlayFlagsSortWithNonSceneOverlays           VROverlayFlags = 16384     // VROverlayFlags_SortWithNonSceneOverlays
-	VROverlayFlagsVisibleInDashboard                 VROverlayFlags = 32768     // VROverlayFlags_VisibleInDashboard
-	VROverlayFlagsMakeOverlaysInteractiveIfVisible   VROverlayFlags = 65536     // VROverlayFlags_MakeOverlaysInteractiveIfVisible
-	VROverlayFlagsSendVRSmoothScrollEvents           VROverlayFlags = 131072    // VROverlayFlags_SendVRSmoothScrollEvents
-	VROverlayFlagsProtectedContent                   VROverlayFlags = 262144    // VROverlayFlags_ProtectedContent
-	VROverlayFlagsHideLaserIntersection              VROverlayFlags = 524288    // VROverlayFlags_HideLaserIntersection
-	VROverlayFlagsWantsModalBehavior                 VROverlayFlags = 1048576   // VROverlayFlags_WantsModalBehavior
-	VROverlayFlagsIsPremultiplied                    VROverlayFlags = 2097152   // VROverlayFlags_IsPremultiplied
-	VROverlayFlagsIgnoreTextureAlpha                 VROverlayFlags = 4194304   // VROverlayFlags_IgnoreTextureAlpha
-	VROverlayFlagsEnableControlBar                   VROverlayFlags = 8388608   // VROverlayFlags_EnableControlBar
-	VROverlayFlagsEnableControlBarKeyboard           VROverlayFlags = 16777216  // VROverlayFlags_EnableControlBarKeyboard
-	VROverlayFlagsEnableControlBarClose              VROverlayFlags = 33554432  // VROverlayFlags_EnableControlBarClose
-	VROverlayFlagsMinimalControlBar                  VROverlayFlags = 67108864  // VROverlayFlags_MinimalControlBar
-	VROverlayFlagsEnableClickStabilization           VROverlayFlags = 134217728 // VROverlayFlags_EnableClickStabilization
-	VROverlayFlagsMultiCursor                        VROverlayFlags = 268435456 // VROverlayFlags_MultiCursor
-	VROverlayFlagsNoBackside                         VROverlayFlags = 536870912 // VROverlayFlags_NoBackside
+	VROverlayFlagsNoDashboardTab                     VROverlayFlags = 8          // VROverlayFlags_NoDashboardTab
+	VROverlayFlagsReserved4                          VROverlayFlags = 16         // VROverlayFlags_Reserved_4
+	VROverlayFlagsSendVRDiscreteScrollEvents         VROverlayFlags = 64         // VROverlayFlags_SendVRDiscreteScrollEvents
+	VROverlayFlagsSendVRTouchpadEvents               VROverlayFlags = 128        // VROverlayFlags_SendVRTouchpadEvents
+	VROverlayFlagsShowTouchPadScrollWheel            VROverlayFlags = 256        // VROverlayFlags_ShowTouchPadScrollWheel
+	VROverlayFlagsTransferOwnershipToInternalProcess VROverlayFlags = 512        // VROverlayFlags_TransferOwnershipToInternalProcess
+	VROverlayFlagsSideBySideParallel                 VROverlayFlags = 1024       // VROverlayFlags_SideBySide_Parallel
+	VROverlayFlagsSideBySideCrossed                  VROverlayFlags = 2048       // VROverlayFlags_SideBySide_Crossed
+	VROverlayFlagsPanorama                           VROverlayFlags = 4096       // VROverlayFlags_Panorama
+	VROverlayFlagsStereoPanorama                     VROverlayFlags = 8192       // VROverlayFlags_StereoPanorama
+	VROverlayFlagsSortWithNonSceneOverlays           VROverlayFlags = 16384      // VROverlayFlags_SortWithNonSceneOverlays
+	VROverlayFlagsVisibleInDashboard                 VROverlayFlags = 32768      // VROverlayFlags_VisibleInDashboard
+	VROverlayFlagsMakeOverlaysInteractiveIfVisible   VROverlayFlags = 65536      // VROverlayFlags_MakeOverlaysInteractiveIfVisible
+	VROverlayFlagsSendVRSmoothScrollEvents           VROverlayFlags = 131072     // VROverlayFlags_SendVRSmoothScrollEvents
+	VROverlayFlagsProtectedContent                   VROverlayFlags = 262144     // VROverlayFlags_ProtectedContent
+	VROverlayFlagsHideLaserIntersection              VROverlayFlags = 524288     // VROverlayFlags_HideLaserIntersection
+	VROverlayFlagsWantsModalBehavior                 VROverlayFlags = 1048576    // VROverlayFlags_WantsModalBehavior
+	VROverlayFlagsIsPremultiplied                    VROverlayFlags = 2097152    // VROverlayFlags_IsPremultiplied
+	VROverlayFlagsIgnoreTextureAlpha                 VROverlayFlags = 4194304    // VROverlayFlags_IgnoreTextureAlpha
+	VROverlayFlagsEnableControlBar                   VROverlayFlags = 8388608    // VROverlayFlags_EnableControlBar
+	VROverlayFlagsEnableControlBarKeyboard           VROverlayFlags = 16777216   // VROverlayFlags_EnableControlBarKeyboard
+	VROverlayFlagsEnableControlBarClose              VROverlayFlags = 33554432   // VROverlayFlags_EnableControlBarClose
+	VROverlayFlagsMinimalControlBar                  VROverlayFlags = 67108864   // VROverlayFlags_MinimalControlBar
+	VROverlayFlagsEnableClickStabilization           VROverlayFlags = 134217728  // VROverlayFlags_EnableClickStabilization
+	VROverlayFlagsMultiCursor                        VROverlayFlags = 268435456  // VROverlayFlags_MultiCursor
+	VROverlayFlagsNoBackside                         VROverlayFlags = 536870912  // VROverlayFlags_NoBackside
+	VROverlayFlagsReserved30                         VROverlayFlags = 1073741824 // VROverlayFlags_Reserved_30
 )
 
 // VRMessageOverlayResponse is the VRMessageOverlayResponse enum.
@@ -2748,6 +2802,22 @@ func (e EVRDebugError) Err() error {
 	}
 	return e
 }
+
+// EVRVulkanInstanceRequirementType is the EVRVulkanInstanceRequirementType enum.
+type EVRVulkanInstanceRequirementType int32
+
+const (
+	VulkanInstanceRequirementTypeRequired            EVRVulkanInstanceRequirementType = 0 // VulkanInstanceRequirementType_Required
+	VulkanInstanceRequirementTypeRequiredIfAvailable EVRVulkanInstanceRequirementType = 1 // VulkanInstanceRequirementType_RequiredIfAvailable
+)
+
+// EVRVulkanDeviceRequirementType is the EVRVulkanDeviceRequirementType enum.
+type EVRVulkanDeviceRequirementType int32
+
+const (
+	VulkanDeviceRequirementTypeRequired            EVRVulkanDeviceRequirementType = 0 // VulkanDeviceRequirementType_Required
+	VulkanDeviceRequirementTypeRequiredIfAvailable EVRVulkanDeviceRequirementType = 1 // VulkanDeviceRequirementType_RequiredIfAvailable
+)
 
 // EPropertyWriteType is the EPropertyWriteType enum.
 type EPropertyWriteType int32

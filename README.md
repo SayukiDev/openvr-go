@@ -4,9 +4,9 @@
 [purego](https://github.com/ebitengine/purego) で `openvr_api.dll` / `libopenvr_api.so` を呼び出します。
 
 - cgo 不要 (`CGO_ENABLED=0` でビルド・クロスビルド可能)
-- 全 24 インターフェース・396 メソッド (IVRSystem, IVROverlay, IVRInput, IVRCompositor, ...) を
+- 全 25 インターフェース・401 メソッド (IVRSystem, IVROverlay, IVRInput, IVRCompositor, ...) を
   `openvr_api.json` から自動生成
-- 対応 SDK: OpenVR 2.15.6
+- 対応 SDK: OpenVR 2.18.4
 
 | OS | 状態 |
 | --- | --- |
@@ -77,6 +77,7 @@ go run ./examples/hmdinfo -lib path/to/openvr_api.dll
 | --- | --- |
 | `const char *` の引数・戻り値 | `string` |
 | 文字列を受け取るバッファ + サイズ (`VR_OUT_STRING`) | `string` の戻り値 (バッファ確保は内部で実施) |
+| 文字列バッファ + サイズ + 必要サイズの出力引数、戻り値 `bool` (`IVRRuntimeInformation`) | `(string, bool)` の戻り値 |
 | ポインタ + 要素数 (`VR_ARRAY_COUNT`) | slice |
 | 構造体ポインタ直後の `sizeof` 引数 (`uncbVREvent`, `unActionDataSize` など) | 自動で設定 (引数から削除) |
 | その他の出力ポインタ | `*T` のまま |

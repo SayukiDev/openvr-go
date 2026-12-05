@@ -35,12 +35,14 @@ F HmdRect2_t vBottomRight 8
 S VRBoneTransform_t 32
 F VRBoneTransform_t position 0
 F VRBoneTransform_t orientation 16
-S VREyeTrackingData_t 28
+S VREyeTrackingData_t 40
 F VREyeTrackingData_t bActive 0
 F VREyeTrackingData_t bValid 1
 F VREyeTrackingData_t bTracked 2
 F VREyeTrackingData_t vGazeOrigin 4
 F VREyeTrackingData_t vGazeTarget 16
+F VREyeTrackingData_t flEyeOpenness 28
+F VREyeTrackingData_t bEyeOpennessValid 36
 S DistortionCoordinates_t 24
 F DistortionCoordinates_t rfRed 0
 F DistortionCoordinates_t rfGreen 8
@@ -74,10 +76,10 @@ F VRTextureWithPoseAndDepth_t eType 8
 F VRTextureWithPoseAndDepth_t eColorSpace 12
 F VRTextureWithPoseAndDepth_t mDeviceToAbsoluteTracking 16
 F VRTextureWithPoseAndDepth_t depth 64
-S VRTextureMotionInfo_t 72
+S VRTextureMotionInfo_t 56
 F VRTextureMotionInfo_t handle 0
 F VRTextureMotionInfo_t mDeltaPose 8
-S VRTextureWithMotion_t 216
+S VRTextureWithMotion_t 200
 F VRTextureWithMotion_t handle 0
 F VRTextureWithMotion_t eType 8
 F VRTextureWithMotion_t eColorSpace 12
@@ -188,8 +190,11 @@ F VREvent_Reserved_t reserved4 32
 F VREvent_Reserved_t reserved5 40
 S VREvent_PerformanceTest_t 4
 F VREvent_PerformanceTest_t m_nFidelityLevel 0
-S VREvent_SeatedZeroPoseReset_t 1
+S VREvent_SeatedZeroPoseReset_t 2
 F VREvent_SeatedZeroPoseReset_t bResetBySystemMenu 0
+F VREvent_SeatedZeroPoseReset_t bResetManually 1
+S VREvent_StandingZeroPoseReset_t 1
+F VREvent_StandingZeroPoseReset_t bResetManually 0
 S VREvent_Screenshot_t 8
 F VREvent_Screenshot_t handle 0
 F VREvent_Screenshot_t type 4
@@ -243,6 +248,9 @@ S VREvent_AudioVolumeControl_t 4
 F VREvent_AudioVolumeControl_t fVolumeLevel 0
 S VREvent_AudioMuteControl_t 1
 F VREvent_AudioMuteControl_t bMute 0
+S VREvent_Capabilities_t 2
+F VREvent_Capabilities_t bLocalChanged 0
+F VREvent_Capabilities_t bRemoteChanged 1
 S VREvent_Data_t 48
 S VREvent_t 60
 F VREvent_t eventType 0

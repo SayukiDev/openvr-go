@@ -44,6 +44,11 @@ Linux (amd64, SteamVR 2.19.6) で確認済み: `go test ./openvr` (レイアウ�
 - [ ] **`EVRFirmwareError` の成功値 (H-2)**: `Err()` は `VRFirmwareError_None (0)` と
   `VRFirmwareError_Success (1)` の両方で `nil` を返すようにした。`openvr.h` は `None` が返れば
   更新開始としか書いておらず、`Success` がどの場面で返るかは未確認。
+- [ ] **`IVRRuntimeInformation`**: `GetRequestedVulkanInstanceExtensions` / `GetRequestedVulkanDeviceExtensions` は
+  `openvr_api.json` に `out_string` が無いため、例外表 (`extraOutStrings`) で `(string, bool)` にした。
+  `openvr.h` に戻り値と `unRequiredSize` の説明が無く、「バッファ不足なら `unRequiredSize` に必要サイズが入る」
+  と仮定して 1 回だけ再試行している。実ランタイムでは一度も呼んでいない (`VRApplication_RuntimeInformation` での
+  `Init` が SteamVR を起動するかも未確認)。
 - [ ] **`DriverDebugRequest` (H-1)**: 32KB のバッファで 1 回だけ呼ぶようにした。副作用のある out_string
   メソッドが他にもないか (`outString` の再試行で 2 回呼ばれて困るもの) を SDK 更新時に見直す。
 - [ ] **`string` 引数に `NULL` を渡せない**: 空文字列になる。`NULL` と空文字列で意味が変わる API が
@@ -61,7 +66,7 @@ Linux (amd64, SteamVR 2.19.6) で確認済み: `go test ./openvr` (レイアウ�
 
 ## 今後の改善 (急がない)
 
-- [ ] 新しいランタイムのイベント (例: SteamVR 2.19 の `EVREventType` 114) は SDK 2.15.6 に無いので
-  名前が出ない。SDK 更新時に再生成する。
+- [ ] 新しいランタイムのイベントは SDK に無いと名前が出ない (例: SteamVR 2.19 の `EVREventType` 114 は
+  SDK 2.18.4 でも `VREvent_Reserved_0114`)。SDK 更新時に再生成する。
 - [ ] `outString` (512 バイトで試してから再呼び出し) を使うメソッドは長い文字列で 2 回呼ばれる。
   毎フレーム呼ぶ用途で問題になれば、初期サイズの調整を検討する (M-5)。

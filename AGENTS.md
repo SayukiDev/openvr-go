@@ -56,7 +56,8 @@ SteamVR を勝手に起動するコード (`VRApplication_Scene` / `Overlay` で
   エラーで止まるので、`internal/gen/model.go` の `typeName` に例外を足して解決する。
 - **対応アーキテクチャは 64-bit のみ** (amd64 / arm64)。それ以外は `unsupported_*.go` でコンパイルエラーにしている。
 - `openvr_api.json` の注釈が足りないメソッドは `internal/gen/main.go` の例外表で補う:
-  `extraArrayCounts` (slice 化)、`extraSizeParams` (`sizeof` 引数)、`singleCallStrings`
+  `extraArrayCounts` (slice 化)、`extraSizeParams` (`sizeof` 引数)、`extraOutStrings`
+  (`out_string` 注釈が無く、必要サイズを別の出力引数で返す文字列取得)、`singleCallStrings`
   (副作用があり 1 回しか呼べない文字列取得)、`extraSuccess` (0 以外の成功値)、`customMethods` (手書き)。
 - 生成ラッパーの整形ルール (`string` 化、slice 化、`sizeof` 引数の自動設定) は README の対応表と
   一致させる。ルールを変えたら README も更新する。

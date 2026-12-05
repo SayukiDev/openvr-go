@@ -108,7 +108,7 @@ const (
 	// IVRChaperoneVersion is IVRChaperone_Version.
 	IVRChaperoneVersion = "IVRChaperone_004"
 	// IVRChaperoneSetupVersion is IVRChaperoneSetup_Version.
-	IVRChaperoneSetupVersion = "IVRChaperoneSetup_006"
+	IVRChaperoneSetupVersion = "IVRChaperoneSetup_007"
 	// IVRCompositorVersion is IVRCompositor_Version.
 	IVRCompositorVersion = "IVRCompositor_029"
 	// VROverlayMaxKeyLength is k_unVROverlayMaxKeyLength.
@@ -120,7 +120,7 @@ const (
 	// MaxOverlayIntersectionMaskPrimitivesCount is k_unMaxOverlayIntersectionMaskPrimitivesCount.
 	MaxOverlayIntersectionMaskPrimitivesCount = 32
 	// IVROverlayVersion is IVROverlay_Version.
-	IVROverlayVersion = "IVROverlay_028"
+	IVROverlayVersion = "IVROverlay_029"
 	// IVROverlayViewVersion is IVROverlayView_Version.
 	IVROverlayViewVersion = "IVROverlayView_003"
 	// HeadsetViewMaxWidth is k_unHeadsetViewMaxWidth.
@@ -181,6 +181,8 @@ const (
 	SteamVRLogLevelInt32 = "loglevel"
 	// SteamVRIPDFloat is k_pch_SteamVR_IPD_Float.
 	SteamVRIPDFloat = "ipd"
+	// SteamVRDominantEyeInt32 is k_pch_SteamVR_DominantEye_Int32.
+	SteamVRDominantEyeInt32 = "dominantEye"
 	// SteamVRBackgroundString is k_pch_SteamVR_Background_String.
 	SteamVRBackgroundString = "background"
 	// SteamVRBackgroundUseDomeProjectionBool is k_pch_SteamVR_BackgroundUseDomeProjection_Bool.
@@ -221,6 +223,26 @@ const (
 	SteamVRMotionSmoothingBool = "motionSmoothing"
 	// SteamVRMotionSmoothingOverrideInt32 is k_pch_SteamVR_MotionSmoothingOverride_Int32.
 	SteamVRMotionSmoothingOverrideInt32 = "motionSmoothingOverride"
+	// SteamVRDepthReprojectionBool is k_pch_SteamVR_DepthReprojection_Bool.
+	SteamVRDepthReprojectionBool = "depthReprojection"
+	// SteamVRDepthReprojectionOverrideInt32 is k_pch_SteamVR_DepthReprojectionOverride_Int32.
+	SteamVRDepthReprojectionOverrideInt32 = "depthReprojectionOverride"
+	// SteamVRDepthReprojectionMeshBool is k_pch_SteamVR_DepthReprojectionMesh_Bool.
+	SteamVRDepthReprojectionMeshBool = "depthReprojectionMesh"
+	// SteamVRDepthReprojectionMeshScaleFloat is k_pch_SteamVR_DepthReprojectionMeshScale_Float.
+	SteamVRDepthReprojectionMeshScaleFloat = "depthReprojectionMeshScale"
+	// SteamVRDepthReprojectionMeshGridResolutionInt32 is k_pch_SteamVR_DepthReprojectionMeshGridResolution_Int32.
+	SteamVRDepthReprojectionMeshGridResolutionInt32 = "depthReprojectionMeshGridResolution"
+	// SteamVRDepthReprojectionMeshIgnoreMotionVectorsBool is k_pch_SteamVR_DepthReprojectionMeshIgnoreMotionVectors_Bool.
+	SteamVRDepthReprojectionMeshIgnoreMotionVectorsBool = "depthReprojectionMeshIgnoreMotionVectors"
+	// SteamVRWarpMeshWireframeBool is k_pch_SteamVR_WarpMeshWireframe_Bool.
+	SteamVRWarpMeshWireframeBool = "warpMeshWireframe"
+	// SteamVRDisableMotionSmoothingReferenceAlignBool is k_pch_SteamVR_DisableMotionSmoothingReferenceAlign_Bool.
+	SteamVRDisableMotionSmoothingReferenceAlignBool = "disableMotionSmoothingReferenceAlign"
+	// SteamVRSceneRotationOnlyReprojectionBool is k_pch_SteamVR_SceneRotationOnlyReprojection_Bool.
+	SteamVRSceneRotationOnlyReprojectionBool = "sceneRotationOnlyReprojection"
+	// SteamVRAppMotionVectorsBool is k_pch_SteamVR_AppMotionVectors_Bool.
+	SteamVRAppMotionVectorsBool = "appMotionVectors"
 	// SteamVRFoveatedSharpeningBool is k_pch_SteamVR_FoveatedSharpening_Bool.
 	SteamVRFoveatedSharpeningBool = "sharpening"
 	// SteamVRFoveatedSharpeningOverrideInt32 is k_pch_SteamVR_FoveatedSharpeningOverride_Int32.
@@ -299,6 +321,10 @@ const (
 	SteamVREnableSafeMode = "enableSafeMode"
 	// SteamVRPreferredRefreshRate is k_pch_SteamVR_PreferredRefreshRate.
 	SteamVRPreferredRefreshRate = "preferredRefreshRate"
+	// SteamVRDefaultPerAppRefreshRate is k_pch_SteamVR_DefaultPerAppRefreshRate.
+	SteamVRDefaultPerAppRefreshRate = "defaultPerAppRefreshRate"
+	// SteamVRUnifiedPerAppRefreshRateAndThrottling is k_pch_SteamVR_UnifiedPerAppRefreshRateAndThrottling.
+	SteamVRUnifiedPerAppRefreshRateAndThrottling = "unifiedPerAppRefreshRateAndThrottling"
 	// SteamVRLastVersionNotice is k_pch_SteamVR_LastVersionNotice.
 	SteamVRLastVersionNotice = "lastVersionNotice"
 	// SteamVRLastVersionNoticeDate is k_pch_SteamVR_LastVersionNoticeDate.
@@ -333,6 +359,16 @@ const (
 	SteamVRAllowFallbackMirrorWindowLinuxBool = "allowFallbackMirrorWindowLinux"
 	// SteamVRDisableKeyboardPrivacyBool is k_pch_SteamVR_DisableKeyboardPrivacy_Bool.
 	SteamVRDisableKeyboardPrivacyBool = "disableKeyboardPrivacy"
+	// SteamVREnvironmentModeInt is k_pch_SteamVR_EnvironmentMode_Int.
+	SteamVREnvironmentModeInt = "environmentMode"
+	// SteamVRPerformanceProfileString is k_pch_SteamVR_PerformanceProfile_String.
+	SteamVRPerformanceProfileString = "performanceProfile"
+	// SteamVRLinuxPipewireForceRoutingBool is k_pch_SteamVR_LinuxPipewireForceRouting_Bool.
+	SteamVRLinuxPipewireForceRoutingBool = "linuxPipewireForceRouting"
+	// SteamVRDisableLinuxWaitForPresentBool is k_pch_SteamVR_DisableLinuxWaitForPresent_Bool.
+	SteamVRDisableLinuxWaitForPresentBool = "disableLinuxWaitForPresent"
+	// SteamVRForceDisableLinuxVulkanAsyncBool is k_pch_SteamVR_ForceDisableLinuxVulkanAsync_Bool.
+	SteamVRForceDisableLinuxVulkanAsyncBool = "forceDisableLinuxVulkanAsync"
 	// OpenXRSection is k_pch_OpenXR_Section.
 	OpenXRSection = "openxr"
 	// OpenXRMetaUnityPluginCompatibilityInt32 is k_pch_OpenXR_MetaUnityPluginCompatibility_Int32.
@@ -445,6 +481,10 @@ const (
 	PerfGPUProfilingBool = "GPUProfiling"
 	// PerfGpuBusMonitoringBool is k_pch_Perf_GpuBusMonitoring_Bool.
 	PerfGpuBusMonitoringBool = "gpuBusMonitoring"
+	// PerfDrawPerfCriteriaOverlayBool is k_pch_Perf_DrawPerfCriteriaOverlay_Bool.
+	PerfDrawPerfCriteriaOverlayBool = "drawPerfCriteriaOverlay"
+	// PerfDrawPerfCriteriaGameTexturesInt is k_pch_Perf_DrawPerfCriteriaGameTextures_Int.
+	PerfDrawPerfCriteriaGameTexturesInt = "drawPerfCriteriaGameTextures"
 	// CollisionBoundsSection is k_pch_CollisionBounds_Section.
 	CollisionBoundsSection = "collisionBounds"
 	// CollisionBoundsStyleInt32 is k_pch_CollisionBounds_Style_Int32.
@@ -491,6 +531,8 @@ const (
 	CameraBoundsStrengthInt32 = "cameraBoundsStrength"
 	// CameraRoomViewStyleInt32 is k_pch_Camera_RoomViewStyle_Int32.
 	CameraRoomViewStyleInt32 = "roomViewStyle"
+	// CameraAllowBubbleInImmersiveApps is k_pch_Camera_AllowBubbleInImmersiveApps.
+	CameraAllowBubbleInImmersiveApps = "AllowBubbleInImmersiveApps"
 	// AudioSection is k_pch_audio_Section.
 	AudioSection = "audio"
 	// AudioSetOsDefaultPlaybackDeviceBool is k_pch_audio_SetOsDefaultPlaybackDevice_Bool.
@@ -529,6 +571,12 @@ const (
 	AudioDualSpeakerAndJackOutputBool = "dualSpeakerAndJackOutput"
 	// AudioMuteMicMonitorBool is k_pch_audio_MuteMicMonitor_Bool.
 	AudioMuteMicMonitorBool = "muteMicMonitor"
+	// AudioSpatializeAppBool is k_pch_audio_SpatializeApp_Bool.
+	AudioSpatializeAppBool = "enableSpatialize"
+	// AudioSpatializeBool is k_pch_audio_Spatialize_Bool.
+	AudioSpatializeBool = "enableSpatializeGlobal"
+	// AudioSpatializeSurroundBool is k_pch_audio_SpatializeSurround_Bool.
+	AudioSpatializeSurroundBool = "enableSpatializeSurround"
 	// PowerSection is k_pch_Power_Section.
 	PowerSection = "power"
 	// PowerPowerOffOnExitBool is k_pch_Power_PowerOffOnExit_Bool.
@@ -607,6 +655,8 @@ const (
 	AppDominantHandInt32 = "DominantHand"
 	// AppBlockOculusSDKBool is k_pch_App_BlockOculusSDK_Bool.
 	AppBlockOculusSDKBool = "blockOculusSDK"
+	// AppDisableStageRecentering10Bool is k_pch_App_DisableStageRecentering1_0_Bool.
+	AppDisableStageRecentering10Bool = "disableStageRecentering1_0"
 	// TrackersSection is k_pch_Trackers_Section.
 	TrackersSection = "trackers"
 	// DesktopUISection is k_pch_DesktopUI_Section.
@@ -637,6 +687,8 @@ const (
 	GpuSpeedSection = "GpuSpeed"
 	// XRRenderModelCacheSection is k_pch_XRRenderModelCache_Section.
 	XRRenderModelCacheSection = "XRRenderModelUuidCache"
+	// XRStationaryReferenceCacheSection is k_pch_XRStationaryReferenceCache_Section.
+	XRStationaryReferenceCacheSection = "XRStationaryReferenceCache"
 	// IVRScreenshotsVersion is IVRScreenshots_Version.
 	IVRScreenshotsVersion = "IVRScreenshots_001"
 	// IVRResourcesVersion is IVRResources_Version.
@@ -658,7 +710,7 @@ const (
 	// ActionSetPriorityReservedMin is k_nActionSetPriorityReservedMin.
 	ActionSetPriorityReservedMin = 33554432
 	// IVRInputVersion is IVRInput_Version.
-	IVRInputVersion = "IVRInput_011"
+	IVRInputVersion = "IVRInput_012"
 	// InvalidIOBufferHandle is k_ulInvalidIOBufferHandle.
 	InvalidIOBufferHandle = 0
 	// IVRIOBufferVersion is IVRIOBuffer_Version.
@@ -670,13 +722,15 @@ const (
 	// IVRDebugVersion is IVRDebug_Version.
 	IVRDebugVersion = "IVRDebug_001"
 	// IVRIPCResourceManagerClientVersion is IVRIPCResourceManagerClient_Version.
-	IVRIPCResourceManagerClientVersion = "IVRIPCResourceManagerClient_003"
+	IVRIPCResourceManagerClientVersion = "IVRIPCResourceManagerClient_004"
+	// IVRRuntimeInformationVersion is IVRRuntimeInformation_Version.
+	IVRRuntimeInformationVersion = "IVRRuntimeInformation_001"
 	// SteamVRVersionMajor is k_nSteamVRVersionMajor.
 	SteamVRVersionMajor = 2
 	// SteamVRVersionMinor is k_nSteamVRVersionMinor.
-	SteamVRVersionMinor = 15
+	SteamVRVersionMinor = 18
 	// SteamVRVersionBuild is k_nSteamVRVersionBuild.
-	SteamVRVersionBuild = 6
+	SteamVRVersionBuild = 4
 	// DisplayRedirectContainer is k_ulDisplayRedirectContainer.
 	DisplayRedirectContainer PropertyContainerHandle = 25769803779
 	// IVRPropertiesVersion is IVRProperties_Version.

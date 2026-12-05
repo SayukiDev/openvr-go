@@ -204,11 +204,13 @@ type VRBoneTransform struct {
 
 // VREyeTrackingData is the VREyeTrackingData_t struct.
 type VREyeTrackingData struct {
-	Active     bool       // _Bool bActive
-	Valid      bool       // _Bool bValid
-	Tracked    bool       // _Bool bTracked
-	GazeOrigin HmdVector3 // HmdVector3_t vGazeOrigin
-	GazeTarget HmdVector3 // HmdVector3_t vGazeTarget
+	Active           bool       // _Bool bActive
+	Valid            bool       // _Bool bValid
+	Tracked          bool       // _Bool bTracked
+	GazeOrigin       HmdVector3 // HmdVector3_t vGazeOrigin
+	GazeTarget       HmdVector3 // HmdVector3_t vGazeTarget
+	EyeOpenness      [2]float32 // float [2] flEyeOpenness
+	EyeOpennessValid bool       // _Bool bEyeOpennessValid
 }
 
 // DistortionCoordinates is the DistortionCoordinates_t struct.
@@ -261,7 +263,7 @@ type VRTextureWithPoseAndDepth struct {
 // VRTextureMotionInfo is the VRTextureMotionInfo_t struct.
 type VRTextureMotionInfo struct {
 	Handle    unsafe.Pointer // void * handle
-	DeltaPose HmdMatrix44    // struct HmdMatrix44_t mDeltaPose
+	DeltaPose HmdMatrix34    // struct HmdMatrix34_t mDeltaPose
 }
 
 // VRTextureWithMotion is the VRTextureWithMotion_t struct.
@@ -425,6 +427,12 @@ type VREventPerformanceTestData struct {
 // VREventSeatedZeroPoseResetData is the VREvent_SeatedZeroPoseReset_t struct.
 type VREventSeatedZeroPoseResetData struct {
 	ResetBySystemMenu bool // _Bool bResetBySystemMenu
+	ResetManually     bool // _Bool bResetManually
+}
+
+// VREventStandingZeroPoseResetData is the VREvent_StandingZeroPoseReset_t struct.
+type VREventStandingZeroPoseResetData struct {
+	ResetManually bool // _Bool bResetManually
 }
 
 // VREventScreenshotData is the VREvent_Screenshot_t struct.
@@ -531,6 +539,12 @@ type VREventAudioMuteControlData struct {
 	Mute bool // _Bool bMute
 }
 
+// VREventCapabilitiesData is the VREvent_Capabilities_t struct.
+type VREventCapabilitiesData struct {
+	LocalChanged  bool // _Bool bLocalChanged
+	RemoteChanged bool // _Bool bRemoteChanged
+}
+
 // VREventData is the VREvent_Data_t union. Use the accessor methods to view it as one of its members.
 type VREventData [6]uint64
 
@@ -590,6 +604,11 @@ func (d *VREventData) TouchPadMove() *VREventTouchPadMoveData {
 // SeatedZeroPoseReset views the union as its seatedZeroPoseReset member.
 func (d *VREventData) SeatedZeroPoseReset() *VREventSeatedZeroPoseResetData {
 	return (*VREventSeatedZeroPoseResetData)(unsafe.Pointer(d))
+}
+
+// StandingZeroPoseReset views the union as its standingZeroPoseReset member.
+func (d *VREventData) StandingZeroPoseReset() *VREventStandingZeroPoseResetData {
+	return (*VREventStandingZeroPoseResetData)(unsafe.Pointer(d))
 }
 
 // Screenshot views the union as its screenshot member.
@@ -673,6 +692,11 @@ func (d *VREventData) AudioVolumeControl() *VREventAudioVolumeControlData {
 // AudioMuteControl views the union as its audioMuteControl member.
 func (d *VREventData) AudioMuteControl() *VREventAudioMuteControlData {
 	return (*VREventAudioMuteControlData)(unsafe.Pointer(d))
+}
+
+// Capabilities views the union as its capabilities member.
+func (d *VREventData) Capabilities() *VREventCapabilitiesData {
+	return (*VREventCapabilitiesData)(unsafe.Pointer(d))
 }
 
 // VREvent is the VREvent_t struct.

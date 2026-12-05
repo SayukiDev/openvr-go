@@ -58,6 +58,7 @@ type IVROverlay struct {
 	fnIsOverlayVisible                          func(overlayHandle VROverlayHandle) bool
 	fnGetTransformForOverlayCoordinates         func(overlayHandle VROverlayHandle, trackingOrigin ETrackingUniverseOrigin, coordinatesInOverlay HmdVector2, transform *HmdMatrix34) EVROverlayError
 	fnWaitFrameSync                             func(timeoutMs uint32) EVROverlayError
+	fnWaitLatchSync                             func(timeoutMs uint32) EVROverlayError
 	fnPollNextOverlayEvent                      func(overlayHandle VROverlayHandle, event unsafe.Pointer, vrEvent uint32) bool
 	fnGetOverlayInputMethod                     func(overlayHandle VROverlayHandle, inputMethod *VROverlayInputMethod) EVROverlayError
 	fnSetOverlayInputMethod                     func(overlayHandle VROverlayHandle, inputMethod VROverlayInputMethod) EVROverlayError
@@ -77,6 +78,7 @@ type IVROverlay struct {
 	fnGetOverlayTexture                         func(overlayHandle VROverlayHandle, nativeTextureHandle *unsafe.Pointer, nativeTextureRef unsafe.Pointer, width *uint32, height *uint32, nativeFormat *uint32, apiType *ETextureType, colorSpace *EColorSpace, textureBounds *VRTextureBounds) EVROverlayError
 	fnReleaseNativeOverlayHandle                func(overlayHandle VROverlayHandle, nativeTextureHandle unsafe.Pointer) EVROverlayError
 	fnGetOverlayTextureSize                     func(overlayHandle VROverlayHandle, width *uint32, height *uint32) EVROverlayError
+	fnGetOverlayLatchedTexture                  func(overlayHandle VROverlayHandle, sharedHandle *SharedTextureHandle) EVROverlayError
 	fnCreateDashboardOverlay                    func(overlayKey string, overlayFriendlyName string, mainHandle *VROverlayHandle, thumbnailHandle *VROverlayHandle) EVROverlayError
 	fnIsDashboardVisible                        func() bool
 	fnIsActiveDashboardOverlay                  func(overlayHandle VROverlayHandle) bool
@@ -94,7 +96,7 @@ type IVROverlay struct {
 	fnCloseMessageOverlay                       func()
 }
 
-const numIVROverlayMethods = 82
+const numIVROverlayMethods = 84
 
 func newIVROverlay(tbl unsafe.Pointer) *IVROverlay {
 	s := &IVROverlay{}
@@ -147,40 +149,42 @@ func newIVROverlay(tbl unsafe.Pointer) *IVROverlay {
 	purego.RegisterFunc(&s.fnIsOverlayVisible, f[45])
 	purego.RegisterFunc(&s.fnGetTransformForOverlayCoordinates, f[46])
 	purego.RegisterFunc(&s.fnWaitFrameSync, f[47])
-	purego.RegisterFunc(&s.fnPollNextOverlayEvent, f[48])
-	purego.RegisterFunc(&s.fnGetOverlayInputMethod, f[49])
-	purego.RegisterFunc(&s.fnSetOverlayInputMethod, f[50])
-	purego.RegisterFunc(&s.fnGetOverlayMouseScale, f[51])
-	purego.RegisterFunc(&s.fnSetOverlayMouseScale, f[52])
-	purego.RegisterFunc(&s.fnComputeOverlayIntersection, f[53])
-	purego.RegisterFunc(&s.fnIsHoverTargetOverlay, f[54])
-	purego.RegisterFunc(&s.fnSetOverlayIntersectionMask, f[55])
-	purego.RegisterFunc(&s.fnTriggerLaserMouseHapticVibration, f[56])
-	purego.RegisterFunc(&s.fnSetOverlayCursor, f[57])
-	purego.RegisterFunc(&s.fnSetOverlayCursorPositionOverride, f[58])
-	purego.RegisterFunc(&s.fnClearOverlayCursorPositionOverride, f[59])
-	purego.RegisterFunc(&s.fnSetOverlayTexture, f[60])
-	purego.RegisterFunc(&s.fnClearOverlayTexture, f[61])
-	purego.RegisterFunc(&s.fnSetOverlayRaw, f[62])
-	purego.RegisterFunc(&s.fnSetOverlayFromFile, f[63])
-	purego.RegisterFunc(&s.fnGetOverlayTexture, f[64])
-	purego.RegisterFunc(&s.fnReleaseNativeOverlayHandle, f[65])
-	purego.RegisterFunc(&s.fnGetOverlayTextureSize, f[66])
-	purego.RegisterFunc(&s.fnCreateDashboardOverlay, f[67])
-	purego.RegisterFunc(&s.fnIsDashboardVisible, f[68])
-	purego.RegisterFunc(&s.fnIsActiveDashboardOverlay, f[69])
-	purego.RegisterFunc(&s.fnSetDashboardOverlaySceneProcess, f[70])
-	purego.RegisterFunc(&s.fnGetDashboardOverlaySceneProcess, f[71])
-	purego.RegisterFunc(&s.fnShowDashboard, f[72])
-	purego.RegisterFunc(&s.fnGetPrimaryDashboardDevice, f[73])
-	purego.RegisterFunc(&s.fnShowKeyboard, f[74])
-	purego.RegisterFunc(&s.fnShowKeyboardForOverlay, f[75])
-	purego.RegisterFunc(&s.fnGetKeyboardText, f[76])
-	purego.RegisterFunc(&s.fnHideKeyboard, f[77])
-	purego.RegisterFunc(&s.fnSetKeyboardTransformAbsolute, f[78])
-	purego.RegisterFunc(&s.fnSetKeyboardPositionForOverlay, f[79])
-	purego.RegisterFunc(&s.fnShowMessageOverlay, f[80])
-	purego.RegisterFunc(&s.fnCloseMessageOverlay, f[81])
+	purego.RegisterFunc(&s.fnWaitLatchSync, f[48])
+	purego.RegisterFunc(&s.fnPollNextOverlayEvent, f[49])
+	purego.RegisterFunc(&s.fnGetOverlayInputMethod, f[50])
+	purego.RegisterFunc(&s.fnSetOverlayInputMethod, f[51])
+	purego.RegisterFunc(&s.fnGetOverlayMouseScale, f[52])
+	purego.RegisterFunc(&s.fnSetOverlayMouseScale, f[53])
+	purego.RegisterFunc(&s.fnComputeOverlayIntersection, f[54])
+	purego.RegisterFunc(&s.fnIsHoverTargetOverlay, f[55])
+	purego.RegisterFunc(&s.fnSetOverlayIntersectionMask, f[56])
+	purego.RegisterFunc(&s.fnTriggerLaserMouseHapticVibration, f[57])
+	purego.RegisterFunc(&s.fnSetOverlayCursor, f[58])
+	purego.RegisterFunc(&s.fnSetOverlayCursorPositionOverride, f[59])
+	purego.RegisterFunc(&s.fnClearOverlayCursorPositionOverride, f[60])
+	purego.RegisterFunc(&s.fnSetOverlayTexture, f[61])
+	purego.RegisterFunc(&s.fnClearOverlayTexture, f[62])
+	purego.RegisterFunc(&s.fnSetOverlayRaw, f[63])
+	purego.RegisterFunc(&s.fnSetOverlayFromFile, f[64])
+	purego.RegisterFunc(&s.fnGetOverlayTexture, f[65])
+	purego.RegisterFunc(&s.fnReleaseNativeOverlayHandle, f[66])
+	purego.RegisterFunc(&s.fnGetOverlayTextureSize, f[67])
+	purego.RegisterFunc(&s.fnGetOverlayLatchedTexture, f[68])
+	purego.RegisterFunc(&s.fnCreateDashboardOverlay, f[69])
+	purego.RegisterFunc(&s.fnIsDashboardVisible, f[70])
+	purego.RegisterFunc(&s.fnIsActiveDashboardOverlay, f[71])
+	purego.RegisterFunc(&s.fnSetDashboardOverlaySceneProcess, f[72])
+	purego.RegisterFunc(&s.fnGetDashboardOverlaySceneProcess, f[73])
+	purego.RegisterFunc(&s.fnShowDashboard, f[74])
+	purego.RegisterFunc(&s.fnGetPrimaryDashboardDevice, f[75])
+	purego.RegisterFunc(&s.fnShowKeyboard, f[76])
+	purego.RegisterFunc(&s.fnShowKeyboardForOverlay, f[77])
+	purego.RegisterFunc(&s.fnGetKeyboardText, f[78])
+	purego.RegisterFunc(&s.fnHideKeyboard, f[79])
+	purego.RegisterFunc(&s.fnSetKeyboardTransformAbsolute, f[80])
+	purego.RegisterFunc(&s.fnSetKeyboardPositionForOverlay, f[81])
+	purego.RegisterFunc(&s.fnShowMessageOverlay, f[82])
+	purego.RegisterFunc(&s.fnCloseMessageOverlay, f[83])
 	return s
 }
 
@@ -437,6 +441,11 @@ func (s *IVROverlay) WaitFrameSync(timeoutMs uint32) EVROverlayError {
 	return s.fnWaitFrameSync(timeoutMs)
 }
 
+// WaitLatchSync calls IVROverlay::WaitLatchSync.
+func (s *IVROverlay) WaitLatchSync(timeoutMs uint32) EVROverlayError {
+	return s.fnWaitLatchSync(timeoutMs)
+}
+
 // PollNextOverlayEvent calls IVROverlay::PollNextOverlayEvent.
 func (s *IVROverlay) PollNextOverlayEvent(overlayHandle VROverlayHandle, event *VREvent) bool {
 	nEvent := toNativeEvent(event)
@@ -533,6 +542,11 @@ func (s *IVROverlay) ReleaseNativeOverlayHandle(overlayHandle VROverlayHandle, n
 // GetOverlayTextureSize calls IVROverlay::GetOverlayTextureSize.
 func (s *IVROverlay) GetOverlayTextureSize(overlayHandle VROverlayHandle, width *uint32, height *uint32) EVROverlayError {
 	return s.fnGetOverlayTextureSize(overlayHandle, width, height)
+}
+
+// GetOverlayLatchedTexture calls IVROverlay::GetOverlayLatchedTexture.
+func (s *IVROverlay) GetOverlayLatchedTexture(overlayHandle VROverlayHandle, sharedHandle *SharedTextureHandle) EVROverlayError {
+	return s.fnGetOverlayLatchedTexture(overlayHandle, sharedHandle)
 }
 
 // CreateDashboardOverlay calls IVROverlay::CreateDashboardOverlay.

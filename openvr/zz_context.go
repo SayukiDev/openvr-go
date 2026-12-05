@@ -30,6 +30,7 @@ type vrContext struct {
 	vrSpatialAnchors           *IVRSpatialAnchors
 	vrDebug                    *IVRDebug
 	vripcResourceManagerClient *IVRIPCResourceManagerClient
+	vrRuntimeInformation       *IVRRuntimeInformation
 	vrProperties               *IVRProperties
 	vrPaths                    *IVRPaths
 	vrBlockQueue               *IVRBlockQueue
@@ -60,6 +61,7 @@ func (c *vrContext) clear() {
 	c.vrSpatialAnchors = nil
 	c.vrDebug = nil
 	c.vripcResourceManagerClient = nil
+	c.vrRuntimeInformation = nil
 	c.vrProperties = nil
 	c.vrPaths = nil
 	c.vrBlockQueue = nil
@@ -357,6 +359,20 @@ func VRIPCResourceManagerClient() *IVRIPCResourceManagerClient {
 		}
 	}
 	return ctx.vripcResourceManagerClient
+}
+
+// VRRuntimeInformation returns the IVRRuntimeInformation interface (version IVRRuntimeInformationVersion), or nil if it is not
+// available, e.g. because [Init] has not been called.
+func VRRuntimeInformation() *IVRRuntimeInformation {
+	ctx.mu.Lock()
+	defer ctx.mu.Unlock()
+	ctx.checkToken()
+	if ctx.vrRuntimeInformation == nil {
+		if tbl, err := FnTable(IVRRuntimeInformationVersion); err == nil {
+			ctx.vrRuntimeInformation = newIVRRuntimeInformation(tbl)
+		}
+	}
+	return ctx.vrRuntimeInformation
 }
 
 // VRProperties returns the IVRProperties interface (version IVRPropertiesVersion), or nil if it is not

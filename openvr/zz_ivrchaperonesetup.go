@@ -10,29 +10,30 @@ import (
 // IVRChaperoneSetup wraps the function table of the vr::IVRChaperoneSetup interface.
 // Obtain it with [VRChaperoneSetup].
 type IVRChaperoneSetup struct {
-	fnCommitWorkingCopy                           func(configFile EChaperoneConfigFile) bool
-	fnRevertWorkingCopy                           func()
-	fnGetWorkingPlayAreaSize                      func(sizeX *float32, sizeZ *float32) bool
-	fnGetWorkingPlayAreaRect                      func(rect *HmdQuad) bool
-	fnGetWorkingCollisionBoundsInfo               func(quadsBuffer *HmdQuad, quadsCount *uint32) bool
-	fnGetLiveCollisionBoundsInfo                  func(quadsBuffer *HmdQuad, quadsCount *uint32) bool
-	fnGetWorkingSeatedZeroPoseToRawTrackingPose   func(seatedZeroPoseToRawTrackingPose *HmdMatrix34) bool
-	fnGetWorkingStandingZeroPoseToRawTrackingPose func(standingZeroPoseToRawTrackingPose *HmdMatrix34) bool
-	fnSetWorkingPlayAreaSize                      func(sizeX float32, sizeZ float32)
-	fnSetWorkingCollisionBoundsInfo               func(quadsBuffer *HmdQuad, quadsCount uint32)
-	fnSetWorkingPerimeter                         func(pointBuffer *HmdVector2, pointCount uint32)
-	fnSetWorkingSeatedZeroPoseToRawTrackingPose   func(matSeatedZeroPoseToRawTrackingPose *HmdMatrix34)
-	fnSetWorkingStandingZeroPoseToRawTrackingPose func(matStandingZeroPoseToRawTrackingPose *HmdMatrix34)
-	fnReloadFromDisk                              func(configFile EChaperoneConfigFile)
-	fnGetLiveSeatedZeroPoseToRawTrackingPose      func(seatedZeroPoseToRawTrackingPose *HmdMatrix34) bool
-	fnExportLiveToBuffer                          func(buffer *byte, bufferLength *uint32) bool
-	fnImportFromBufferToWorking                   func(buffer string, importFlags uint32) bool
-	fnShowWorkingSetPreview                       func()
-	fnHideWorkingSetPreview                       func()
-	fnRoomSetupStarting                           func()
+	fnCommitWorkingCopy                                func(configFile EChaperoneConfigFile, saveSetupStandingUsingStanding bool) bool
+	fnRevertWorkingCopy                                func()
+	fnGetWorkingPlayAreaSize                           func(sizeX *float32, sizeZ *float32) bool
+	fnGetWorkingPlayAreaRect                           func(rect *HmdQuad) bool
+	fnGetWorkingCollisionBoundsInfo                    func(quadsBuffer *HmdQuad, quadsCount *uint32) bool
+	fnGetLiveCollisionBoundsInfo                       func(quadsBuffer *HmdQuad, quadsCount *uint32) bool
+	fnGetWorkingSeatedZeroPoseToRawTrackingPose        func(seatedZeroPoseToRawTrackingPose *HmdMatrix34) bool
+	fnGetWorkingStandingZeroPoseToRawTrackingPose      func(standingZeroPoseToRawTrackingPose *HmdMatrix34) bool
+	fnSetWorkingPlayAreaSize                           func(sizeX float32, sizeZ float32)
+	fnSetWorkingCollisionBoundsInfo                    func(quadsBuffer *HmdQuad, quadsCount uint32)
+	fnSetWorkingPerimeter                              func(pointBuffer *HmdVector2, pointCount uint32)
+	fnSetWorkingSeatedZeroPoseToRawTrackingPose        func(matSeatedZeroPoseToRawTrackingPose *HmdMatrix34)
+	fnSetWorkingStandingZeroPoseToRawTrackingPose      func(matStandingZeroPoseToRawTrackingPose *HmdMatrix34)
+	fnSetWorkingSetupStandingZeroPoseToRawTrackingPose func(matSetupStandingZeroPoseToRawTrackingPose *HmdMatrix34)
+	fnReloadFromDisk                                   func(configFile EChaperoneConfigFile)
+	fnGetLiveSeatedZeroPoseToRawTrackingPose           func(seatedZeroPoseToRawTrackingPose *HmdMatrix34) bool
+	fnExportLiveToBuffer                               func(buffer *byte, bufferLength *uint32, saveSetupStandingUsingStanding bool) bool
+	fnImportFromBufferToWorking                        func(buffer string, importFlags uint32) bool
+	fnShowWorkingSetPreview                            func()
+	fnHideWorkingSetPreview                            func()
+	fnRoomSetupStarting                                func()
 }
 
-const numIVRChaperoneSetupMethods = 20
+const numIVRChaperoneSetupMethods = 21
 
 func newIVRChaperoneSetup(tbl unsafe.Pointer) *IVRChaperoneSetup {
 	s := &IVRChaperoneSetup{}
@@ -50,19 +51,20 @@ func newIVRChaperoneSetup(tbl unsafe.Pointer) *IVRChaperoneSetup {
 	purego.RegisterFunc(&s.fnSetWorkingPerimeter, f[10])
 	purego.RegisterFunc(&s.fnSetWorkingSeatedZeroPoseToRawTrackingPose, f[11])
 	purego.RegisterFunc(&s.fnSetWorkingStandingZeroPoseToRawTrackingPose, f[12])
-	purego.RegisterFunc(&s.fnReloadFromDisk, f[13])
-	purego.RegisterFunc(&s.fnGetLiveSeatedZeroPoseToRawTrackingPose, f[14])
-	purego.RegisterFunc(&s.fnExportLiveToBuffer, f[15])
-	purego.RegisterFunc(&s.fnImportFromBufferToWorking, f[16])
-	purego.RegisterFunc(&s.fnShowWorkingSetPreview, f[17])
-	purego.RegisterFunc(&s.fnHideWorkingSetPreview, f[18])
-	purego.RegisterFunc(&s.fnRoomSetupStarting, f[19])
+	purego.RegisterFunc(&s.fnSetWorkingSetupStandingZeroPoseToRawTrackingPose, f[13])
+	purego.RegisterFunc(&s.fnReloadFromDisk, f[14])
+	purego.RegisterFunc(&s.fnGetLiveSeatedZeroPoseToRawTrackingPose, f[15])
+	purego.RegisterFunc(&s.fnExportLiveToBuffer, f[16])
+	purego.RegisterFunc(&s.fnImportFromBufferToWorking, f[17])
+	purego.RegisterFunc(&s.fnShowWorkingSetPreview, f[18])
+	purego.RegisterFunc(&s.fnHideWorkingSetPreview, f[19])
+	purego.RegisterFunc(&s.fnRoomSetupStarting, f[20])
 	return s
 }
 
 // CommitWorkingCopy calls IVRChaperoneSetup::CommitWorkingCopy.
-func (s *IVRChaperoneSetup) CommitWorkingCopy(configFile EChaperoneConfigFile) bool {
-	return s.fnCommitWorkingCopy(configFile)
+func (s *IVRChaperoneSetup) CommitWorkingCopy(configFile EChaperoneConfigFile, saveSetupStandingUsingStanding bool) bool {
+	return s.fnCommitWorkingCopy(configFile, saveSetupStandingUsingStanding)
 }
 
 // RevertWorkingCopy calls IVRChaperoneSetup::RevertWorkingCopy.
@@ -129,6 +131,11 @@ func (s *IVRChaperoneSetup) SetWorkingStandingZeroPoseToRawTrackingPose(matStand
 	s.fnSetWorkingStandingZeroPoseToRawTrackingPose(matStandingZeroPoseToRawTrackingPose)
 }
 
+// SetWorkingSetupStandingZeroPoseToRawTrackingPose calls IVRChaperoneSetup::SetWorkingSetupStandingZeroPoseToRawTrackingPose.
+func (s *IVRChaperoneSetup) SetWorkingSetupStandingZeroPoseToRawTrackingPose(matSetupStandingZeroPoseToRawTrackingPose *HmdMatrix34) {
+	s.fnSetWorkingSetupStandingZeroPoseToRawTrackingPose(matSetupStandingZeroPoseToRawTrackingPose)
+}
+
 // ReloadFromDisk calls IVRChaperoneSetup::ReloadFromDisk.
 func (s *IVRChaperoneSetup) ReloadFromDisk(configFile EChaperoneConfigFile) {
 	s.fnReloadFromDisk(configFile)
@@ -142,16 +149,16 @@ func (s *IVRChaperoneSetup) GetLiveSeatedZeroPoseToRawTrackingPose(seatedZeroPos
 // ExportLiveToBuffer calls IVRChaperoneSetup::ExportLiveToBuffer.
 //
 // The string is empty when the call fails.
-func (s *IVRChaperoneSetup) ExportLiveToBuffer() (string, bool) {
+func (s *IVRChaperoneSetup) ExportLiveToBuffer(saveSetupStandingUsingStanding bool) (string, bool) {
 	pooled := getOutBuf()
 	defer putOutBuf(pooled)
 	buf := *pooled
 	size := uint32(len(buf))
-	ret := s.fnExportLiveToBuffer(&buf[0], &size)
+	ret := s.fnExportLiveToBuffer(&buf[0], &size, saveSetupStandingUsingStanding)
 	if !ret && int(size) > len(buf) {
 		// Too small: retry once with the size the runtime asked for.
 		buf = make([]byte, size)
-		ret = s.fnExportLiveToBuffer(&buf[0], &size)
+		ret = s.fnExportLiveToBuffer(&buf[0], &size, saveSetupStandingUsingStanding)
 	}
 	if !ret {
 		return "", ret

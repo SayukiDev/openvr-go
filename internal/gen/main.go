@@ -84,6 +84,17 @@ var singleCallStrings = map[string]string{
 	"IVRDebug.DriverDebugRequest": "MaxDriverDebugResponseSize",
 }
 
+// String out parameters that openvr_api.json does not annotate with
+// out_string, and that report the required size through a separate out
+// parameter: method -> parameter names. The method must return bool.
+var extraOutStrings = map[string]struct{ buf, size, required string }{
+	"IVRRuntimeInformation.GetRequestedVulkanInstanceExtensions": {"pchValue", "unBufferSize", "unRequiredSize"},
+	"IVRRuntimeInformation.GetRequestedVulkanDeviceExtensions":   {"pchValue", "unBufferSize", "unRequiredSize"},
+}
+
+// Entries of extraOutStrings that matched a method.
+var usedOutStrings = map[string]bool{}
+
 // Methods whose wrapper is written by hand (the raw function is still bound).
 var customMethods = map[string]bool{
 	"IVRCompositor.GetFrameTimings": true, // array of a pack(4) struct, see frametiming_*.go
@@ -132,6 +143,11 @@ func main() {
 	g.emitEnums()
 	g.emitTypes()
 	g.emitInterfaces()
+	for k := range extraOutStrings {
+		if !usedOutStrings[k] {
+			fatal("extraOutStrings: method not found:", k)
+		}
+	}
 	g.emitLayoutTest()
 	if *layoutC != "" {
 		g.emitLayoutC(*layoutC)
@@ -701,6 +717,19 @@ func (g *gen) emitMethod(b *bytes.Buffer, class string, m Method) {
 	}
 
 	// Pass 1: find parameters the wrapper fills in itself.
+	extraStr, hasExtraStr := extraOutStrings[class+"."+m.Name]
+	if hasExtraStr {
+		usedOutStrings[class+"."+m.Name] = true
+		bi, si, ri := countOf(extraStr.buf), countOf(extraStr.size), countOf(extraStr.required)
+		if ret != "bool" || m.Params[bi].OutString != nil || stripNS(m.Params[si].Type) != "uint32_t" ||
+			parseC(m.Params[ri].Type).ptr != 1 {
+			fatal("unsupported extraOutStrings shape:", class, m.Name)
+		}
+		strIdx = bi
+		hidden[bi] = "\x00buf"
+		hidden[si] = "\x00size"
+		hidden[ri] = "&required"
+	}
 	for i, p := range m.Params {
 		switch {
 		case p.OutString != nil:
@@ -815,8 +844,18 @@ func (g *gen) emitMethod(b *bytes.Buffer, class string, m Method) {
 		if len(pre)+len(post) > 0 {
 			fatal("out_string combined with other conversions:", class, m.Name)
 		}
-		sizeByPtr := parseC(m.Params[strIdx+1].Type).ptr == 1
 		params := strings.Join(goParams, ", ")
+		if hasExtraStr {
+			c := call("&buf[0]", "uint32(len(buf))")
+			fmt.Fprintf(b, "//\n// The string is empty when the call fails.\n")
+			fmt.Fprintf(b, "func (s *%s) %s(%s) (string, bool) {\n", class, m.Name, params)
+			fmt.Fprintf(b, "\tpooled := getOutBuf()\n\tdefer putOutBuf(pooled)\n\tbuf := *pooled\n")
+			fmt.Fprintf(b, "\tvar required uint32\n\tret := %s\n", c)
+			fmt.Fprintf(b, "\tif int(required) > len(buf) {\n\t\t// Too small: retry once with the size the runtime asked for.\n\t\tbuf = make([]byte, required)\n\t\tret = %s\n\t}\n", c)
+			fmt.Fprintf(b, "\tif !ret {\n\t\treturn \"\", ret\n\t}\n\treturn bytesToString(buf), ret\n}\n\n")
+			return
+		}
+		sizeByPtr := parseC(m.Params[strIdx+1].Type).ptr == 1
 		failed := "ret != 0"
 		if ret == "bool" {
 			failed = "!ret"

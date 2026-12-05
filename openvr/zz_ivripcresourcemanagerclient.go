@@ -10,7 +10,7 @@ import (
 // IVRIPCResourceManagerClient wraps the function table of the vr::IVRIPCResourceManagerClient interface.
 // Obtain it with [VRIPCResourceManagerClient].
 type IVRIPCResourceManagerClient struct {
-	fnNewSharedVulkanImage                func(imageFormat uint32, width uint32, height uint32, renderable bool, mappable bool, computeAccess bool, mipLevels uint32, arrayLayerCount uint32, additionalVkCreateFlags uint32, additionalVkUsageFlags uint32, sharedHandle *SharedTextureHandle) bool
+	fnNewSharedVulkanImage                func(imageFormat uint32, width uint32, height uint32, renderable bool, mappable bool, depthStencil bool, computeAccess bool, mutable bool, mipLevels uint32, arrayLayerCount uint32, additionalVkCreateFlags uint32, additionalVkUsageFlags uint32, sharedHandle *SharedTextureHandle) bool
 	fnNewSharedVulkanBuffer               func(size uint32, usageFlags uint32, sharedHandle *SharedTextureHandle) bool
 	fnNewSharedVulkanSemaphore            func(counting bool, sharedHandle *SharedTextureHandle) bool
 	fnRefResource                         func(sharedHandle SharedTextureHandle, newIpcHandle *uint64) bool
@@ -41,8 +41,8 @@ func newIVRIPCResourceManagerClient(tbl unsafe.Pointer) *IVRIPCResourceManagerCl
 }
 
 // NewSharedVulkanImage calls IVRIPCResourceManagerClient::NewSharedVulkanImage.
-func (s *IVRIPCResourceManagerClient) NewSharedVulkanImage(imageFormat uint32, width uint32, height uint32, renderable bool, mappable bool, computeAccess bool, mipLevels uint32, arrayLayerCount uint32, additionalVkCreateFlags uint32, additionalVkUsageFlags uint32, sharedHandle *SharedTextureHandle) bool {
-	return s.fnNewSharedVulkanImage(imageFormat, width, height, renderable, mappable, computeAccess, mipLevels, arrayLayerCount, additionalVkCreateFlags, additionalVkUsageFlags, sharedHandle)
+func (s *IVRIPCResourceManagerClient) NewSharedVulkanImage(imageFormat uint32, width uint32, height uint32, renderable bool, mappable bool, depthStencil bool, computeAccess bool, mutable bool, mipLevels uint32, arrayLayerCount uint32, additionalVkCreateFlags uint32, additionalVkUsageFlags uint32, sharedHandle *SharedTextureHandle) bool {
+	return s.fnNewSharedVulkanImage(imageFormat, width, height, renderable, mappable, depthStencil, computeAccess, mutable, mipLevels, arrayLayerCount, additionalVkCreateFlags, additionalVkUsageFlags, sharedHandle)
 }
 
 // NewSharedVulkanBuffer calls IVRIPCResourceManagerClient::NewSharedVulkanBuffer.
